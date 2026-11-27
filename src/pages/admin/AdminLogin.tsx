@@ -68,7 +68,7 @@ export const AdminLogin: React.FC = () => {
         <div className="text-center">
           <div className="inline-flex p-3 bg-gray-900 border border-amber-500/30 rounded-3xl shadow-xl shadow-amber-500/10 mb-4">
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="Cheese Bites Logo"
               className="w-16 h-16 object-contain rounded-2xl border border-amber-500/40"
             />

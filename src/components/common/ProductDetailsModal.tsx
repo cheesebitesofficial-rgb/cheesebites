@@ -68,8 +68,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 bg-gray-950/80 hover:bg-gray-950 text-amber-400 p-2.5 rounded-full backdrop-blur-md transition-colors border border-amber-500/30 cursor-pointer"
-          aria-label="Close modal"
+          className="absolute top-4 left-4 z-10 bg-gray-950/80 hover:bg-gray-950 text-amber-400 p-2.5 rounded-full backdrop-blur-md transition-colors border border-amber-500/30 cursor-pointer"
+          aria-label="بند کریں"
         >
           <X className="w-5 h-5" />
         </button>
@@ -125,7 +125,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                       }`}
                     >
                       <span className="text-sm uppercase font-black">{size.name}</span>
-                      <span className="text-xs font-black text-amber-400 font-mono mt-0.5">Rs. {size.price}</span>
+                      <span className="text-xs font-black text-amber-400 font-mono mt-0.5">{size.price} روپے</span>
                     </button>
                   );
                 })}
@@ -141,18 +141,18 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                   {t('modal.addToppings')}
                 </label>
                 <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
-                  +Rs. {toppingPriceForSize} {t('modal.perTopping')}
+                  +{toppingPriceForSize} روپے {t('modal.perTopping')}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
-                {['Extra Cheese', 'Extra Chicken Tikka', 'Double Jalapenos', 'Mushrooms & Olives'].map(toppingName => {
+                {['اضافی چیز', 'اضافی چکن تکہ', 'ڈبل ہیلاپینیو', 'مشرومز اور زیتون'].map(toppingName => {
                   const isChecked = selectedToppings.some(t => t.name === toppingName);
                   return (
                     <button
                       key={toppingName}
                       type="button"
                       onClick={() => toggleTopping(toppingName)}
-                      className={`px-4 py-3 rounded-2xl text-xs font-bold border text-left flex items-center justify-between transition-all cursor-pointer ${
+                      className={`px-4 py-3 rounded-2xl text-xs font-bold border text-right flex items-center justify-between transition-all cursor-pointer ${
                         isChecked
                           ? 'border-amber-500 bg-amber-500 text-gray-950 font-black shadow-lg'
                           : 'border-gray-800 bg-gray-950/70 text-gray-300 hover:bg-gray-800'
@@ -176,7 +176,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                 type="button"
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 className="w-10 h-10 rounded-xl bg-gray-900 text-white flex items-center justify-center font-black shadow hover:bg-gray-800 transition-colors cursor-pointer"
-                aria-label="Decrease quantity"
+                aria-label="تعداد کم کریں"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -185,7 +185,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
                 type="button"
                 onClick={() => setQuantity(quantity + 1)}
                 className="w-10 h-10 rounded-xl bg-gray-900 text-white flex items-center justify-center font-black shadow hover:bg-gray-800 transition-colors cursor-pointer"
-                aria-label="Increase quantity"
+                aria-label="تعداد بڑھائیں"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -197,7 +197,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({ produc
               className="w-full sm:w-auto flex-1 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-500 hover:to-amber-600 text-gray-950 font-black py-4 px-6 rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-200 active:scale-98 cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
-              <span>{t('modal.addToOrder')} • Rs. {totalPrice}</span>
+              <span>{t('modal.addToOrder')} • {totalPrice} روپے</span>
             </button>
 
           </div>

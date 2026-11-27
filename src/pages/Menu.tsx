@@ -17,7 +17,7 @@ type DisplayItem =
 
 export const MenuPage: React.FC = () => {
   const { menuItems, deals } = useMenu();
-  const { t, dir } = useLanguage();
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -50,15 +50,35 @@ export const MenuPage: React.FC = () => {
 
   const categories = [
     'All',
-    'Pizza',
-    'Burgers',
-    'Sandwiches',
-    'Roll Paratha',
-    'Pasta',
-    'Fried Chicken',
-    'Fries',
-    'Deals',
+    'پیزا',
+    'برگرز',
+    'سینڈوچز',
+    'رول پراٹھا',
+    'پاستا',
+    'فرائیڈ چکن',
+    'فرائیز',
+    'ڈیلز',
   ];
+
+  const categoryMatchMap: Record<string, string[]> = {
+    'All': ['All', 'سب'],
+    'پیزا': ['پیزا', 'Pizza'],
+    'برگرز': ['برگرز', 'Burgers'],
+    'سینڈوچز': ['سینڈوچز', 'Sandwiches'],
+    'رول پراٹھا': ['رول پراٹھا', 'Roll Paratha'],
+    'پاستا': ['پاستا', 'Pasta'],
+    'فرائیڈ چکن': ['فرائیڈ چکن', 'Fried Chicken'],
+    'فرائیز': ['فرائیز', 'Fries'],
+    'ڈیلز': ['ڈیلز', 'Deals'],
+    'Pizza': ['پیزا', 'Pizza'],
+    'Burgers': ['برگرز', 'Burgers'],
+    'Sandwiches': ['سینڈوچز', 'Sandwiches'],
+    'Roll Paratha': ['رول پراٹھا', 'Roll Paratha'],
+    'Pasta': ['پاستا', 'Pasta'],
+    'Fried Chicken': ['فرائیڈ چکن', 'Fried Chicken'],
+    'Fries': ['فرائیز', 'Fries'],
+    'Deals': ['ڈیلز', 'Deals'],
+  };
 
   const handleCategorySelect = (cat: string) => {
     setActiveCategory(cat);
@@ -90,7 +110,8 @@ export const MenuPage: React.FC = () => {
 
   // Filter products
   const filteredProducts = menuItems.filter(item => {
-    const matchesCategory = activeCategory === 'All' || activeCategory === 'Deals' || item.category === activeCategory;
+    const allowed = categoryMatchMap[activeCategory] || [activeCategory];
+    const matchesCategory = activeCategory === 'All' || activeCategory === 'Deals' || activeCategory === 'ڈیلز' || allowed.includes(item.category);
     const matchesSearch = searchQuery === '' || 
       item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -100,7 +121,7 @@ export const MenuPage: React.FC = () => {
 
   // Filter deals
   const filteredDeals = deals.filter(deal => {
-    const matchesCategory = activeCategory === 'All' || activeCategory === 'Deals';
+    const matchesCategory = activeCategory === 'All' || activeCategory === 'Deals' || activeCategory === 'ڈیلز';
     const matchesSearch = searchQuery === '' ||
       deal.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       deal.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -109,9 +130,12 @@ export const MenuPage: React.FC = () => {
   });
 
   // Build combined items list
+  const isOnlyDeals = activeCategory === 'Deals' || activeCategory === 'ڈیلز';
+  const isOnlyProducts = activeCategory !== 'All' && !isOnlyDeals;
+
   const combinedItems: DisplayItem[] = [
-    ...(activeCategory === 'Deals' ? [] : filteredProducts.map(p => ({ type: 'product' as const, data: p }))),
-    ...(activeCategory === 'Pizza' || activeCategory === 'Burgers' || activeCategory === 'Sandwiches' || activeCategory === 'Roll Paratha' || activeCategory === 'Pasta' || activeCategory === 'Fried Chicken' || activeCategory === 'Fries' ? [] : filteredDeals.map(d => ({ type: 'deal' as const, data: d }))),
+    ...(isOnlyDeals ? [] : filteredProducts.map(p => ({ type: 'product' as const, data: p }))),
+    ...(isOnlyProducts ? [] : filteredDeals.map(d => ({ type: 'deal' as const, data: d }))),
   ];
 
   const totalResults = combinedItems.length;
@@ -134,12 +158,12 @@ export const MenuPage: React.FC = () => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12 space-y-5 sm:space-y-10 bg-[#07070b] min-h-screen"
-      dir={dir}
+      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12 space-y-5 sm:space-y-10 bg-[#07070b] min-h-screen text-right"
+      dir="rtl"
     >
       <SEO
-        title="Cheese Bites Menu | Explore Our Food"
-        description="Explore the full Cheese Bites menu: delicious pizzas, specialty stuffed crusts, juicy burgers, roll parathas, crispy fries, and refreshing beverages."
+        title="Cheese Bites مینو | لذیذ پیزا، برگرز اور ڈیلز"
+        description="Cheese Bites کا مکمل مینو دیکھیں: لذیذ پیزا، سپیشل سٹفڈ کرسٹ، زنگر برگرز، رول پراٹھا، فرائیز اور کولڈ ڈرنکس۔"
         canonicalPath="/menu"
       />
       
@@ -157,13 +181,13 @@ export const MenuPage: React.FC = () => {
             value={searchQuery}
             onChange={e => handleSearchChange(e.target.value)}
             placeholder={t('menu.searchPlaceholder')}
-            className="w-full bg-[#0c0d14]/90 border border-amber-500/25 text-white text-sm rounded-2xl pl-11 pr-10 py-3.5 sm:py-4 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/30 shadow-lg transition-all"
+            className="w-full bg-[#0c0d14]/90 border border-amber-500/25 text-white text-sm rounded-2xl pr-11 pl-10 py-3.5 sm:py-4 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/30 shadow-lg transition-all text-right"
           />
-          <Search className="w-5 h-5 text-amber-400 absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-5 h-5 text-amber-400 absolute right-4 top-1/2 -translate-y-1/2" />
           {searchQuery && (
             <button
               onClick={() => handleSearchChange('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white font-bold text-xs bg-gray-800 p-1.5 rounded-full cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white font-bold text-xs bg-gray-800 p-1.5 rounded-full cursor-pointer"
             >
               ✕
             </button>
@@ -171,7 +195,7 @@ export const MenuPage: React.FC = () => {
         </div>
 
         {/* Category Pill Tabs - Edge to edge on mobile */}
-        <div className="flex items-center space-x-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex items-center space-x-2.5 space-x-reverse overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
           {categories.map(cat => {
             const isSelected = activeCategory === cat;
             return (
@@ -197,8 +221,8 @@ export const MenuPage: React.FC = () => {
         <div className="flex items-center gap-4">
           <span>
             {totalResults > 0 
-              ? `Showing ${startIndex + 1}–${endIndex} of ${totalResults} items`
-              : `0 items found`
+              ? `${totalResults} میں سے ${startIndex + 1}–${endIndex} آئٹمز دکھائے جا رہے ہیں`
+              : `کوئی آئٹم نہیں ملا`
             }
           </span>
           {(activeCategory !== 'All' || searchQuery !== '') && (
@@ -213,7 +237,7 @@ export const MenuPage: React.FC = () => {
 
         {/* Items Per Page Selector (8 or 12) */}
         <div className="flex items-center gap-2">
-          <span className="text-[11px] text-gray-400">Show per page:</span>
+          <span className="text-[11px] text-gray-400">{t('menu.showPerPage')}</span>
           {[8, 12].map(num => (
             <button
               key={num}
@@ -282,8 +306,8 @@ export const MenuPage: React.FC = () => {
                 disabled={currentPage === 1}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gray-900 border border-amber-500/20 text-xs font-black uppercase text-amber-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-gray-800 hover:border-amber-400 transition-all cursor-pointer shadow-md shrink-0"
               >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Prev</span>
+                <ChevronRight className="w-4 h-4" />
+                <span>پچھلا صفحہ</span>
               </button>
 
               {/* Page Number Buttons - Scrollable or wrap on mobile */}
@@ -312,8 +336,8 @@ export const MenuPage: React.FC = () => {
                 disabled={currentPage === totalPages}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gray-900 border border-amber-500/20 text-xs font-black uppercase text-amber-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-gray-800 hover:border-amber-400 transition-all cursor-pointer shadow-md shrink-0"
               >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4" />
+                <span>اگلا صفحہ</span>
+                <ChevronLeft className="w-4 h-4" />
               </button>
             </div>
           )}
@@ -331,16 +355,17 @@ export const MenuPage: React.FC = () => {
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn"
           onClick={() => setViewFlyer(null)}
+          dir="rtl"
         >
           <div 
-            className="relative max-w-5xl w-full max-h-[92vh] bg-[#0c0d14] rounded-3xl border-2 border-amber-500/40 p-4 sm:p-6 overflow-hidden flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.3)]"
+            className="relative max-w-5xl w-full max-h-[92vh] bg-[#0c0d14] rounded-3xl border-2 border-amber-500/40 p-4 sm:p-6 overflow-hidden flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.3)] text-right"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-gray-800 shrink-0">
               <div className="flex items-center gap-2.5">
                 <span className="w-3 h-3 rounded-full bg-amber-400 animate-pulse" />
                 <h3 className="text-base sm:text-lg font-black uppercase text-white tracking-wide font-sans">
-                  {viewFlyer === 'menu' ? 'Official Cheese Bites Menu Card' : 'Official Cheese Bites Deals Card'}
+                  {viewFlyer === 'menu' ? 'Cheese Bites آفیشل مینو کارڈ' : 'Cheese Bites آفیشل ڈیلز کارڈ'}
                 </h3>
               </div>
               <div className="flex items-center gap-2">
@@ -348,12 +373,12 @@ export const MenuPage: React.FC = () => {
                   onClick={() => setViewFlyer(viewFlyer === 'menu' ? 'deals' : 'menu')}
                   className="text-xs font-black uppercase bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 px-3 py-1.5 rounded-xl border border-amber-500/30 cursor-pointer transition-colors"
                 >
-                  Switch to {viewFlyer === 'menu' ? 'Deals' : 'Menu'}
+                  {viewFlyer === 'menu' ? 'ڈیلز کارڈ دیکھیں' : 'مینو کارڈ دیکھیں'}
                 </button>
                 <button
                   onClick={() => setViewFlyer(null)}
                   className="text-gray-400 hover:text-white bg-gray-900 hover:bg-gray-800 p-2 rounded-full cursor-pointer transition-colors"
-                  aria-label="Close"
+                  aria-label="بند کریں"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -362,14 +387,14 @@ export const MenuPage: React.FC = () => {
             
             <div className="flex-1 overflow-auto mt-3 rounded-2xl bg-[#07070b] p-2 flex items-center justify-center border border-gray-800/80">
               <img
-                src={viewFlyer === 'menu' ? '/images/real/menu-original-flyer.jpg' : '/images/real/deals-original-flyer.jpg'}
-                alt="Cheese Bites Official Printed Flyer"
+                src={viewFlyer === 'menu' ? '/images/real/menu-original-flyer.webp' : '/images/real/deals-original-flyer.webp'}
+                alt="Cheese Bites آفیشل پرنٹ شدہ فلائر"
                 className="w-full h-auto object-contain max-h-[72vh] rounded-xl shadow-2xl"
               />
             </div>
 
             <div className="pt-2 text-center text-[11px] text-slate-400 font-medium shrink-0">
-              📍 17 Meel Stop Japan Dam Road ISB | Delivery: 11:00 AM - 4:00 AM | Call: 0337-1500150
+              📍 17 میل سٹاپ جاپان ڈیم روڈ اسلام آباد | ڈیلیوری: صبح 11:00 بجے تا رات 4:00 بجے | کال: 0337-1500150
             </div>
           </div>
         </div>

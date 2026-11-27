@@ -1,5 +1,13 @@
-export type PizzaSize = 'Small' | 'Medium' | 'Large' | 'X-Large';
+export type PizzaSize = 'سمال' | 'میڈیم' | 'لارج' | 'ایکس لارج' | 'Small' | 'Medium' | 'Large' | 'X-Large';
 export type Category = 
+  | 'پیزا' 
+  | 'برگرز' 
+  | 'سینڈوچز' 
+  | 'رول پراٹھا' 
+  | 'پاستا' 
+  | 'فرائیڈ چکن' 
+  | 'فرائیز' 
+  | 'ڈیلز'
   | 'Pizza' 
   | 'Burgers' 
   | 'Sandwiches' 
@@ -10,6 +18,11 @@ export type Category =
   | 'Deals';
 
 export type DealCategory = 
+  | 'سولو ایرا' 
+  | 'ہٹس ڈفرنٹ' 
+  | 'سکواڈ گولز' 
+  | 'دی بِگ فلیکس'
+  | 'ڈوو پیزا ڈیلز'
   | 'Solo Era' 
   | 'Hits Different' 
   | 'Squad Goals' 

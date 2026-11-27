@@ -130,6 +130,14 @@ export function App() {
                       }
                     />
                     <Route
+                      path="/track/:orderId"
+                      element={
+                        <CustomerLayout>
+                          <OrderTrackingPage />
+                        </CustomerLayout>
+                      }
+                    />
+                    <Route
                       path="/about"
                       element={
                         <CustomerLayout>

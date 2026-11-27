@@ -35,25 +35,25 @@ import type { MenuItem, Category, DealItem, DealCategory, SizeOption } from '../
 
 // Preset authentic assets for one-click selection
 const PRESET_IMAGES = [
-  { label: 'Crown Crust Pizza', url: '/images/real/crown-crust-pizza.jpg' },
+  { label: 'Crown Crust Pizza', url: '/images/real/crown-crust-pizza.webp' },
   { label: 'Behari Kabab Pizza', url: '/images/menu/behari-kabab-pizza.jpg' },
   { label: 'Malai Boti Pizza', url: '/images/menu/chicken-tikka-pizza.jpg' },
   { label: 'Pepperoni Pizza', url: '/images/menu/pepperoni-passion-pizza.jpg' },
   { label: 'Fajita Sicilian', url: '/images/menu/chicken-fajita-pizza.jpg' },
-  { label: 'Hero Pizza (Fresh Oven)', url: '/images/hero-pizza-user.jpg' },
-  { label: 'About Cheesy Pizza', url: '/images/about/about-pizza.jpg' },
-  { label: 'Signature Cheeseburger', url: '/images/about/about-cheeseburger.jpg' },
-  { label: 'Loaded Cheesy Fries', url: '/images/about/about-cheesy-fries.jpg' },
-  { label: 'Crispy Wings', url: '/images/about/about-chicken-wings.jpg' },
-  { label: 'Deal 15 (Pizza + 2 Zingers)', url: '/images/real/deal-15.jpg' },
-  { label: 'Deal 12 (Solo Pizza)', url: '/images/real/deal-12.jpg' },
-  { label: 'Deal 1 (Pizza + Drink)', url: '/images/real/deal-1.jpg' },
+  { label: 'Hero Pizza (Fresh Oven)', url: '/images/hero-pizza-user.webp' },
+  { label: 'About Cheesy Pizza', url: '/images/about/about-pizza.webp' },
+  { label: 'Signature Cheeseburger', url: '/images/about/about-cheeseburger.webp' },
+  { label: 'Loaded Cheesy Fries', url: '/images/about/about-cheesy-fries.webp' },
+  { label: 'Crispy Wings', url: '/images/about/about-chicken-wings.webp' },
+  { label: 'Deal 15 (Pizza + 2 Zingers)', url: '/images/real/deal-15.webp' },
+  { label: 'Deal 12 (Solo Pizza)', url: '/images/real/deal-12.webp' },
+  { label: 'Deal 1 (Pizza + Drink)', url: '/images/real/deal-1.webp' },
   { label: 'Alfredo Pasta', url: '/images/menu/creamy-alfredo-pasta.jpg' },
 ];
 
 const PRESET_LOGOS = [
-  { label: 'Favicon 3D Circular Logo', url: '/logo.png' },
-  { label: 'Official Badge Logo', url: '/images/real/cheese-bites-badge-logo.png' },
+  { label: 'Favicon 3D Circular Logo', url: '/logo.webp' },
+  { label: 'Official Badge Logo', url: '/images/real/cheese-bites-badge-logo.webp' },
   { label: 'Icon Clean Logo', url: '/images/real/icon.png' },
 ];
 
@@ -193,7 +193,7 @@ export const AdminCMS: React.FC = () => {
   const [newCategory, setNewCategory] = useState<Category>('Pizza');
   const [newDescription, setNewDescription] = useState('');
   const [newPrice, setNewPrice] = useState<number>(690);
-  const [newImage, setNewImage] = useState('/images/real/crown-crust-pizza.jpg');
+  const [newImage, setNewImage] = useState('/images/real/crown-crust-pizza.webp');
   const [newIsPopular, setNewIsPopular] = useState(false);
   const [newIsSpecial, setNewIsSpecial] = useState(false);
   const [newSizes, setNewSizes] = useState<SizeOption[]>([
@@ -219,7 +219,7 @@ export const AdminCMS: React.FC = () => {
   const [newDealPrice, setNewDealPrice] = useState<number>(1200);
   const [newDealCategory, setNewDealCategory] = useState<DealCategory>('Solo Era');
   const [newDealContentsStr, setNewDealContentsStr] = useState('');
-  const [newDealImage, setNewDealImage] = useState('/images/real/deal-15.jpg');
+  const [newDealImage, setNewDealImage] = useState('/images/real/deal-15.webp');
   const [newDealIsPopular, setNewDealIsPopular] = useState(false);
 
   // Backup & Import
@@ -372,7 +372,7 @@ export const AdminCMS: React.FC = () => {
       category: newCategory,
       description: newDescription.trim(),
       basePrice: Number(newPrice),
-      image: newImage.trim() || '/images/real/crown-crust-pizza.jpg',
+      image: newImage.trim() || '/images/real/crown-crust-pizza.webp',
       isPopular: newIsPopular,
       isSpecial: newIsSpecial,
       isAvailable: true,
@@ -431,7 +431,7 @@ export const AdminCMS: React.FC = () => {
       category: newDealCategory,
       price: Number(newDealPrice),
       contents: contentsArray,
-      image: newDealImage.trim() || '/images/real/deal-15.jpg',
+      image: newDealImage.trim() || '/images/real/deal-15.webp',
       isPopular: newDealIsPopular,
       isAvailable: true,
     };
@@ -633,10 +633,10 @@ export const AdminCMS: React.FC = () => {
               <div className="flex items-center gap-3">
                 <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-300 p-[2px] shadow-[0_0_20px_rgba(245,158,11,0.5)] overflow-hidden shrink-0">
                   <img
-                    src={brandLogoUrl || '/logo.png'}
+                    src={brandLogoUrl || '/logo.webp'}
                     alt="Logo Preview"
                     className="w-full h-full object-cover rounded-full bg-[#07070b]"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo.png'; }}
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo.webp'; }}
                   />
                 </div>
                 <div>
@@ -662,7 +662,7 @@ export const AdminCMS: React.FC = () => {
                   type="text"
                   value={brandLogoUrl}
                   onChange={e => setBrandLogoUrl(e.target.value)}
-                  placeholder="/logo.png or https://example.com/logo.png"
+                  placeholder="/logo.webp or https://example.com/logo.png"
                   className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-amber-500"
                 />
                 <div className="flex flex-wrap gap-1.5 pt-1.5">
@@ -848,7 +848,7 @@ export const AdminCMS: React.FC = () => {
                   type="text"
                   value={heroPizzaImage}
                   onChange={e => setHeroPizzaImage(e.target.value)}
-                  placeholder="/images/hero-pizza-user.jpg"
+                  placeholder="/images/hero-pizza-user.webp"
                   className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-amber-500"
                 />
                 <div className="flex flex-wrap gap-1.5 pt-1.5">

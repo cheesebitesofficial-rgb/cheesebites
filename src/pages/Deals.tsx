@@ -9,36 +9,41 @@ import { SEO } from '../components/common/SEO';
 
 export const DealsPage: React.FC = () => {
   const { deals } = useMenu();
-  const { t, dir } = useLanguage();
+  const { t } = useLanguage();
   const [viewFlyer, setViewFlyer] = useState<boolean>(false);
 
-  const sections: { title: DealCategory; subtitle: string; icon: React.ReactNode; badgeColor: string }[] = [
+  const sections: { title: DealCategory; enTitle: string; subtitle: string; icon: React.ReactNode; badgeColor: string }[] = [
     {
-      title: 'Solo Era',
+      title: 'سولو ایرا',
+      enTitle: 'Solo Era',
       subtitle: t('deals.soloEraDesc'),
       icon: <User className="w-5 h-5 text-amber-400" />,
       badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]',
     },
     {
-      title: 'Hits Different',
+      title: 'ہٹس ڈفرنٹ',
+      enTitle: 'Hits Different',
       subtitle: t('deals.hitsDifferentDesc'),
       icon: <Flame className="w-5 h-5 text-red-400" />,
       badgeColor: 'bg-red-500/10 text-red-400 border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.2)]',
     },
     {
-      title: 'Squad Goals',
+      title: 'سکواڈ گولز',
+      enTitle: 'Squad Goals',
       subtitle: t('deals.squadGoalsDesc'),
       icon: <Users className="w-5 h-5 text-emerald-400" />,
       badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]',
     },
     {
-      title: 'The Big Flex',
+      title: 'دی بِگ فلیکس',
+      enTitle: 'The Big Flex',
       subtitle: t('deals.theBigFlexDesc'),
       icon: <Crown className="w-5 h-5 text-purple-400" />,
       badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.2)]',
     },
     {
-      title: 'Duo Pizza Deals',
+      title: 'ڈوو پیزا ڈیلز',
+      enTitle: 'Duo Pizza Deals',
       subtitle: t('deals.duoPizzaDesc'),
       icon: <Pizza className="w-5 h-5 text-orange-400" />,
       badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/30 shadow-[0_0_15px_rgba(249,115,22,0.2)]',
@@ -50,12 +55,12 @@ export const DealsPage: React.FC = () => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      dir={dir}
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 bg-[#07070b] min-h-screen"
+      dir="rtl"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 bg-[#07070b] min-h-screen text-right"
     >
       <SEO
-        title="Cheese Bites Deals | Delicious Food Combos"
-        description="Check out Cheese Bites exclusive deals and budget-friendly food combos: Solo Era, Hits Different, Squad Goals, and The Big Flex mega value bundles."
+        title="Cheese Bites ڈیلز | شاندار فوڈ کومبوز"
+        description="Cheese Bites کی خصوصی ڈیلز اور بجٹ فرینڈلی فوڈ کومبوز دیکھیں: سولو ایرا، ہٹس ڈفرنٹ، سکواڈ گولز اور دی بگ فلیکس میگا ڈیلز۔"
         canonicalPath="/deals"
       />
       {/* Page Hero Header */}
@@ -78,7 +83,7 @@ export const DealsPage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-300 text-gray-950 font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(245,158,11,0.4)] transition-all hover:scale-105 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
-              <span>View Official Printed Deals Flyer</span>
+              <span>{t('deals.flyerBtn')}</span>
             </button>
           </div>
         </div>
@@ -100,7 +105,7 @@ export const DealsPage: React.FC = () => {
 
       {/* Sections rendering */}
       {sections.map((section) => {
-        const sectionDeals = deals.filter((d) => d.category === section.title);
+        const sectionDeals = deals.filter((d) => d.category === section.title || d.category === section.enTitle);
         const sectionId = section.title.toLowerCase().replace(/\s+/g, '-');
         return (
           <div key={section.title} id={sectionId} className="space-y-6 pt-4 scroll-mt-24">
@@ -133,22 +138,23 @@ export const DealsPage: React.FC = () => {
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn"
           onClick={() => setViewFlyer(false)}
+          dir="rtl"
         >
           <div 
-            className="relative max-w-5xl w-full max-h-[92vh] bg-[#0c0d14] rounded-3xl border-2 border-amber-500/40 p-4 sm:p-6 overflow-hidden flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.3)]"
+            className="relative max-w-5xl w-full max-h-[92vh] bg-[#0c0d14] rounded-3xl border-2 border-amber-500/40 p-4 sm:p-6 overflow-hidden flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.3)] text-right"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-gray-800 shrink-0">
               <div className="flex items-center gap-2.5">
                 <span className="w-3 h-3 rounded-full bg-amber-400 animate-pulse" />
                 <h3 className="text-base sm:text-lg font-black uppercase text-white tracking-wide font-sans">
-                  Official Cheese Bites Deals Card
+                  {t('deals.flyerTitle')}
                 </h3>
               </div>
               <button
                 onClick={() => setViewFlyer(false)}
                 className="text-gray-400 hover:text-white bg-gray-900 hover:bg-gray-800 p-2 rounded-full cursor-pointer transition-colors"
-                aria-label="Close"
+                aria-label="بند کریں"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -156,14 +162,14 @@ export const DealsPage: React.FC = () => {
             
             <div className="flex-1 overflow-auto mt-3 rounded-2xl bg-[#07070b] p-2 flex items-center justify-center border border-gray-800/80">
               <img
-                src="/images/real/deals-original-flyer.jpg"
-                alt="Cheese Bites Official Deals Flyer"
+                src="/images/real/deals-original-flyer.webp"
+                alt="Cheese Bites آفیشل ڈیلز فلائر"
                 className="w-full h-auto object-contain max-h-[72vh] rounded-xl shadow-2xl"
               />
             </div>
 
             <div className="pt-2 text-center text-[11px] text-slate-400 font-medium shrink-0">
-              📍 17 Meel Stop Japan Dam Road ISB | Delivery: 11:00 AM - 4:00 AM | Order: 0337-1500150
+              📍 17 میل سٹاپ جاپان ڈیم روڈ اسلام آباد | ڈیلیوری: صبح 11:00 بجے تا رات 4:00 بجے | آرڈر: 0337-1500150
             </div>
           </div>
         </div>
