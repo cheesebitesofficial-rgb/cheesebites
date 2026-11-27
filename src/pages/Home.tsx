@@ -10,6 +10,7 @@ import { useSiteSettings } from '../context/SiteSettingsContext';
 import { ProductCard } from '../components/common/ProductCard';
 import { ProductDetailsModal } from '../components/common/ProductDetailsModal';
 import { SEO } from '../components/common/SEO';
+import { ShimmerImage } from '../components/common/ShimmerImage';
 import { useScrollObserver } from '../hooks/useScrollObserver';
 import type { MenuItem, Category } from '../types';
 
@@ -166,7 +167,7 @@ export const Home: React.FC = () => {
 
               {/* Main Pizza Container */}
               <div
-                className="relative group cursor-pointer transition-transform duration-300 transform-gpu"
+                className="relative group w-full max-w-[480px] cursor-pointer transition-transform duration-300 transform-gpu"
                 onMouseMove={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -178,12 +179,16 @@ export const Home: React.FC = () => {
                 }}
               >
                 {/* Pizza Main Image */}
-                <div className="relative">
-                  <img
+                <div className="relative w-full">
+                  <ShimmerImage
                     src={hero.pizzaImage || '/images/hero-pizza-user.jpg'}
+                    fallbackSrc="/images/hero-pizza-user.jpg"
                     alt={hero.pizzaTag || 'Fresh Baked Crown Crust Pizza'}
-                    className="w-full max-w-[480px] h-[250px] sm:h-[420px] object-cover object-center rounded-3xl border-2 border-orange-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
-                    decoding="async"
+                    wrapperClassName="w-full h-[250px] sm:h-[420px] rounded-3xl border-2 border-orange-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-[#11121b]"
+                    className="w-full h-full object-cover object-center"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
                   />
 
                   {/* REALISTIC RISING STEAM — thin CSS strands from pizza surface */}
@@ -204,10 +209,11 @@ export const Home: React.FC = () => {
                   onClick={() => navigate('/menu')}
                   className="absolute -top-3 left-0 sm:-top-4 sm:-left-6 bg-white/95 text-gray-950 p-2 sm:p-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/60 flex items-center gap-2 sm:gap-3 backdrop-blur-md hover:scale-105 transition-transform duration-300 z-20 cursor-pointer scale-90 sm:scale-100"
                 >
-                  <img
+                  <ShimmerImage
                     src="/images/menu/pizza-cheese.jpg"
                     alt="Cheese Pizza"
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-amber-400/50"
+                    wrapperClassName="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border border-amber-400/50 shrink-0"
+                    className="w-full h-full object-cover"
                   />
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase text-gray-950 leading-tight">{t('home.cheesePizza')}</h4>
@@ -226,10 +232,11 @@ export const Home: React.FC = () => {
                   onClick={() => navigate('/menu')}
                   className="absolute -bottom-3 right-0 sm:-bottom-4 sm:-right-6 bg-white/95 text-gray-950 p-2 sm:p-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/60 flex items-center gap-2 sm:gap-3 backdrop-blur-md hover:scale-105 transition-transform duration-300 z-20 cursor-pointer scale-90 sm:scale-100"
                 >
-                  <img
+                  <ShimmerImage
                     src="/images/menu/pizza-crown-crust.jpg"
                     alt="Crown Crust Pizza"
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-amber-400/50"
+                    wrapperClassName="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border border-amber-400/50 shrink-0"
+                    className="w-full h-full object-cover"
                   />
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase text-gray-950 leading-tight">{t('home.crownCrust')}</h4>
@@ -332,11 +339,13 @@ export const Home: React.FC = () => {
                     e.currentTarget.style.transform = '';
                   }}
                 >
-                  <img
+                  <ShimmerImage
                     src={cat.image}
+                    fallbackSrc="/images/real/crown-crust-pizza.jpg"
                     alt={cat.category}
+                    wrapperClassName="w-full h-full"
+                    className="w-full h-full object-cover"
                     loading="lazy"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/real/crown-crust-pizza.jpg'; }}
                   />
                   
                   <div className="items-badge">

@@ -4,6 +4,7 @@ import type { DealItem } from '../../types';
 import { CheckCircle2, ShoppingBag, Flame, Sparkles } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { ShimmerImage } from './ShimmerImage';
 
 interface DealCardProps {
   deal: DealItem;
@@ -45,9 +46,10 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
 
       {/* Food Visual - Consistent 4:3 Aspect Ratio Container with Fixed Dimensions */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-gradient-to-b from-[#0e0f18] to-[#07070b] flex items-center justify-center">
-        <img
+        <ShimmerImage
           src={deal.image}
           alt={`Cheese Bites Deal ${deal.dealNumber} - ${deal.name}`}
+          wrapperClassName="w-full h-full"
           className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 opacity-95 group-hover:opacity-100 filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.85)]"
           loading="lazy"
           decoding="async"

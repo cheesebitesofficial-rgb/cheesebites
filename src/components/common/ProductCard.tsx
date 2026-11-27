@@ -4,6 +4,7 @@ import type { MenuItem } from '../../types';
 import { Plus, Eye, Flame, Sparkles, Star, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { ShimmerImage } from './ShimmerImage';
 
 interface ProductCardProps {
   product: MenuItem;
@@ -47,9 +48,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
     >
       {/* High-Resolution Food Image Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#07070b]">
-        <img
+        <ShimmerImage
           src={product.image}
           alt={product.name}
+          wrapperClassName="w-full h-full"
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out opacity-95 group-hover:opacity-100 filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]"
           loading="lazy"
           decoding="async"

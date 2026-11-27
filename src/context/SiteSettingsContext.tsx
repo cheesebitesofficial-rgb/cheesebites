@@ -107,6 +107,22 @@ interface SiteSettingsContextType {
   resetSiteSettings: () => void;
 }
 
+const normalizeAssetPath = (url?: string) => {
+  if (!url || !url.startsWith('/')) return url;
+  if (!url.toLowerCase().endsWith('.webp')) return url;
+  if (
+    url === '/logo.webp' ||
+    url === '/favicon.webp' ||
+    url === '/slice-3d.webp' ||
+    url.startsWith('/assets/') ||
+    url === '/images/hero-real-bg.webp' ||
+    url === '/images/real/cheese-bites-badge-logo.webp'
+  ) {
+    return url.replace(/\.webp$/i, '.png');
+  }
+  return url.replace(/\.webp$/i, '.jpg');
+};
+
 const SETTINGS_KEY = 'cheese_bites_full_cms_settings_v3';
 
 export const DEFAULT_BRAND: BrandSettings = {
@@ -194,7 +210,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.brand) return { ...DEFAULT_BRAND, ...p.brand };
+        if (p?.brand) return { ...DEFAULT_BRAND, ...p.brand, logoUrl: normalizeAssetPath(p.brand.logoUrl) || DEFAULT_BRAND.logoUrl };
       }
     } catch (e) {
       console.error(e);
@@ -220,7 +236,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.hero) return { ...DEFAULT_HERO, ...p.hero };
+        if (p?.hero) return { ...DEFAULT_HERO, ...p.hero, pizzaImage: normalizeAssetPath(p.hero.pizzaImage) || DEFAULT_HERO.pizzaImage };
       }
     } catch (e) {
       console.error(e);
@@ -246,7 +262,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.about) return { ...DEFAULT_ABOUT, ...p.about };
+        if (p?.about) return { ...DEFAULT_ABOUT, ...p.about, heroImage: normalizeAssetPath(p.about.heroImage) || DEFAULT_ABOUT.heroImage };
       }
     } catch (e) {
       console.error(e);

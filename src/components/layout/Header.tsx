@@ -99,6 +99,7 @@ export const Header: React.FC = () => {
                 alt={`${brand.brandName || 'Cheese'} ${brand.brandHighlight || 'Bites'} Logo`}
                 className="w-full h-full object-cover rounded-full bg-[#07070b]"
                 decoding="async"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo.png'; }}
               />
             </div>
             <span className="text-sm sm:text-lg md:text-2xl font-black tracking-tight text-white uppercase font-sans whitespace-nowrap">

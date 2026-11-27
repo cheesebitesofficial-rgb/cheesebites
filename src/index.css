@@ -113,6 +113,24 @@
 }
 
 /* Cinematic Keyframe Animations */
+@keyframes cb-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    #11121b 0%,
+    #1c1e2c 35%,
+    rgba(245, 158, 11, 0.18) 50%,
+    #1c1e2c 65%,
+    #11121b 100%
+  );
+  background-size: 200% 100%;
+  animation: cb-shimmer 1.5s infinite linear;
+}
+
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(2deg); }

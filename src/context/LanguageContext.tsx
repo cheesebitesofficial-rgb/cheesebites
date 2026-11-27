@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 type Lang = 'en' | 'ur';
 
@@ -336,14 +336,21 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLang] = useState<Lang>(() => {
     try {
-      return (localStorage.getItem('cb_lang') as Lang) || 'en';
+      return (localStorage.getItem('cb_lang_v2') as Lang) || 'en';
     } catch { return 'en'; }
   });
+
+  const dir = lang === 'ur' ? 'rtl' as const : 'ltr' as const;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+  }, [lang, dir]);
 
   const toggleLang = useCallback(() => {
     setLang(prev => {
       const next = prev === 'en' ? 'ur' : 'en';
-      try { localStorage.setItem('cb_lang', next); } catch {}
+      try { localStorage.setItem('cb_lang_v2', next); } catch {}
       return next;
     });
   }, []);
@@ -351,8 +358,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const t = useCallback((key: string): string => {
     return translations[key]?.[lang] || key;
   }, [lang]);
-
-  const dir = lang === 'ur' ? 'rtl' as const : 'ltr' as const;
 
   return (
     <LanguageContext.Provider value={{ lang, toggleLang, t, isUrdu: lang === 'ur', dir }}>
