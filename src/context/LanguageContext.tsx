@@ -11,6 +11,12 @@ interface LanguageContextType {
 }
 
 const translations: Record<string, Record<Lang, string>> = {
+  // Announcement & Brand
+  'announcement.badge': { en: 'SPECIAL OFFER', ur: 'خصوصی آفر' },
+  'announcement.text': { en: 'Free Delivery on orders above Rs. 2,000! Freshly baked, extra cheesy.', ur: '2,000 روپے سے زائد کے آرڈر پر مفت ڈیلیوری! گرما گرم تازہ بیک شدہ، اضافی چیز۔' },
+  'announcement.linkText': { en: 'Order Menu', ur: 'مینو دیکھیں' },
+  'brand.tagline': { en: 'Fresh. Cheesy. Delicious.', ur: 'تازہ۔ پنیری۔ لذیذ۔' },
+
   // Header Nav
   'nav.home': { en: 'Home', ur: 'ہوم' },
   'nav.menu': { en: 'Menu', ur: 'مینو' },

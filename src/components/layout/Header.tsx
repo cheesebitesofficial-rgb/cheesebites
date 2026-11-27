@@ -53,21 +53,21 @@ export const Header: React.FC = () => {
         <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-gray-950 px-3 py-1.5 text-[11px] sm:text-xs font-black shadow-md border-b border-amber-400/40">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 truncate">
-              {announcement.badge && (
+              {(isUrdu ? t('announcement.badge') : announcement.badge) && (
                 <span className="bg-gray-950 text-amber-400 text-[9px] uppercase font-black px-2 py-0.5 rounded-full shrink-0 shadow-sm">
-                  {announcement.badge}
+                  {isUrdu ? t('announcement.badge') : announcement.badge}
                 </span>
               )}
-              <span className="truncate">{announcement.text}</span>
+              <span className="truncate">{isUrdu ? t('announcement.text') : announcement.text}</span>
             </div>
             
             <div className="flex items-center gap-2.5 shrink-0">
-              {announcement.linkText && (
+              {(isUrdu ? t('announcement.linkText') : announcement.linkText) && (
                 <Link
                   to={announcement.linkUrl || '/menu'}
                   className="bg-gray-950 hover:bg-gray-900 text-amber-400 text-[10px] sm:text-xs uppercase px-2.5 py-0.5 rounded-full transition-transform hover:scale-105"
                 >
-                  {announcement.linkText} &rarr;
+                  {isUrdu ? t('announcement.linkText') : announcement.linkText} &rarr;
                 </Link>
               )}
               <button

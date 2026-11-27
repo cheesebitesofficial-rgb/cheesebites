@@ -123,7 +123,7 @@ const normalizeAssetPath = (url?: string) => {
   return url.replace(/\.webp$/i, '.jpg');
 };
 
-const SETTINGS_KEY = 'cheese_bites_full_cms_settings_v3';
+const SETTINGS_KEY = 'cheese_bites_full_cms_settings_v4';
 
 export const DEFAULT_BRAND: BrandSettings = {
   logoUrl: '/logo.png',

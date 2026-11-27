@@ -30,7 +30,7 @@ const YouTubeIcon = () => (
 );
 
 export const Footer: React.FC = () => {
-  const { t, dir } = useLanguage();
+  const { t, dir, isUrdu } = useLanguage();
   const { storeInfo, brand, footer } = useSiteSettings();
 
   const socialLinks = {
@@ -64,12 +64,12 @@ export const Footer: React.FC = () => {
             </div>
             
             <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
-              {footer.desc || t('footer.desc')}
+              {isUrdu ? t('footer.desc') : (footer.desc || t('footer.desc'))}
             </p>
             
             <div>
               <span className="inline-block bg-amber-500/10 text-amber-400 text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-500/20">
-                {brand.tagline || RESTAURANT_INFO.closingMessage || 'Thank You for Choosing Cheesy Bites'}
+                {isUrdu ? t('brand.tagline') : (brand.tagline || RESTAURANT_INFO.closingMessage || 'Thank You for Choosing Cheesy Bites')}
               </span>
             </div>
 

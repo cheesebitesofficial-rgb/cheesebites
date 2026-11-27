@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const Home: React.FC = () => {
   const { menuItems, deals } = useMenu();
-  const { t, dir } = useLanguage();
+  const { t, dir, isUrdu } = useLanguage();
   const { hero, campaign, storeInfo } = useSiteSettings();
   const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
   const navigate = useNavigate();
@@ -121,18 +121,18 @@ export const Home: React.FC = () => {
               {/* Badge Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark border border-[#FF6B00]/40 text-[#FF6B00] text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(255,107,0,0.3)] bg-black/60 backdrop-blur-md">
                 <Flame className="w-4 h-4 text-[#FF6B00] fill-[#FF6B00] animate-pulse" />
-                <span>{hero.badge || t('home.badge')}</span>
+                <span>{isUrdu ? t('home.badge') : (hero.badge || t('home.badge'))}</span>
               </div>
 
               {/* Main Headline matching reference */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tight leading-[1.08] text-white drop-shadow-lg font-sans">
-                {hero.headline1 || t('home.headline1')} <br />
-                <span className="text-[#FF6B00] font-sans">{hero.headline2 || t('home.headline2')}</span>
+                {isUrdu ? t('home.headline1') : (hero.headline1 || t('home.headline1'))} <br />
+                <span className="text-[#FF6B00] font-sans">{isUrdu ? t('home.headline2') : (hero.headline2 || t('home.headline2'))}</span>
               </h1>
 
               {/* Subtitle Paragraph matching reference */}
               <p className="text-amber-100/90 text-xs sm:text-base max-w-lg font-medium leading-relaxed drop-shadow-md">
-                {hero.subtitle || t('home.subtitle')}
+                {isUrdu ? t('home.subtitle') : (hero.subtitle || t('home.subtitle'))}
               </p>
 
               {/* Dual Action Buttons matching reference styling */}
@@ -143,7 +143,7 @@ export const Home: React.FC = () => {
                   className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-amber-400 hover:text-white bg-[#14120e]/85 hover:bg-[#1a1712] border border-amber-500/50 hover:border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer backdrop-blur-md"
                 >
                   <ShoppingBag className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                  <span>{hero.btn1Text || t('home.orderNow')}</span>
+                  <span>{isUrdu ? t('home.orderNow') : (hero.btn1Text || t('home.orderNow'))}</span>
                   <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
@@ -152,7 +152,7 @@ export const Home: React.FC = () => {
                   to={hero.btn2Link || '/menu'}
                   className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-amber-400 hover:text-white bg-[#14120e]/85 hover:bg-[#1a1712] border border-amber-500/50 hover:border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer backdrop-blur-md"
                 >
-                  <span>{hero.btn2Text || t('home.seeMenu')}</span>
+                  <span>{isUrdu ? t('home.seeMenu') : (hero.btn2Text || t('home.seeMenu'))}</span>
                   <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -378,15 +378,15 @@ export const Home: React.FC = () => {
             
             <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-gray-950 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
-                <Sparkles className="w-4 h-4" /> {campaign.badge || t('home.featuredDeal')}
+                <Sparkles className="w-4 h-4" /> {isUrdu ? t('home.featuredDeal') : (campaign.badge || t('home.featuredDeal'))}
               </div>
 
               <h2 className="text-4xl sm:text-6xl font-black tracking-tighter text-white uppercase leading-none font-sans">
-                {campaign.title1 || t('home.theBig')} <span className="text-amber-400">{campaign.title2 || t('home.flex')}</span>
+                {isUrdu ? t('home.theBig') : (campaign.title1 || t('home.theBig'))} <span className="text-amber-400">{isUrdu ? t('home.flex') : (campaign.title2 || t('home.flex'))}</span>
               </h2>
 
               <p className="text-amber-100/90 text-sm sm:text-base font-medium leading-relaxed">
-                {campaign.desc || t('home.bigFlexDesc')}
+                {isUrdu ? t('home.bigFlexDesc') : (campaign.desc || t('home.bigFlexDesc'))}
               </p>
 
               {/* Meal Contents Checklist */}
@@ -420,9 +420,10 @@ export const Home: React.FC = () => {
 
             <div className="lg:col-span-6 relative w-full">
               <div className="relative aspect-[16/10] sm:aspect-video w-full rounded-3xl overflow-hidden border-2 border-amber-500/30 shadow-2xl group bg-gradient-to-b from-[#0e0f18] to-[#07070b] flex items-center justify-center">
-                <img
+                <ShimmerImage
                   src={bigFlexDeal?.image || '/images/real/deal-20.jpg'}
                   alt={bigFlexDeal?.name}
+                  wrapperClassName="w-full h-full"
                   className="w-full h-full object-contain p-2 group-hover:scale-[1.02] transition-transform duration-700"
                   loading="lazy"
                   decoding="async"
