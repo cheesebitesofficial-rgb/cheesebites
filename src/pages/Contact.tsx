@@ -30,8 +30,8 @@ export const ContactPage: React.FC = () => {
       dir={dir}
     >
       <SEO
-        title="رابطہ کریں | Cheese Bites اسلام آباد"
-        description="Cheese Bites اسلام آباد سے رابطہ کریں۔ ہمارا آرڈر ہاٹ لائن 0337-1500150 ہے یا 17 میل اسٹاپ، جاپان ڈیم روڈ پر تشریف لائیں۔ صبح 11:00 سے رات 4:00 بجے تک کھلا ہے۔"
+        title="Contact Cheese Bites"
+        description="Get in touch with Cheese Bites in Islamabad. Call our order hotline 0337-1500150 or visit 17 Meel Stop, Japan Dam Road. Open 11:00 AM to 4:00 AM."
         canonicalPath="/contact"
       />
       {/* Page Title */}
@@ -56,7 +56,7 @@ export const ContactPage: React.FC = () => {
             <div className="space-y-4 text-xs font-medium">
               <a
                 href={`tel:${storeInfo.phone || RESTAURANT_INFO.phone}`}
-                className="flex items-start space-x-3 rtl:space-x-reverse p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30 hover:border-amber-400 transition-all block shadow-[0_0_15px_rgba(245,158,11,0.15)]"
+                className="flex items-start space-x-3 p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30 hover:border-amber-400 transition-all block shadow-[0_0_15px_rgba(245,158,11,0.15)]"
               >
                 <Phone className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
@@ -65,7 +65,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </a>
 
-              <div className="flex items-start space-x-3 rtl:space-x-reverse p-4 bg-[#07070b] rounded-2xl border border-gray-800 text-slate-300">
+              <div className="flex items-start space-x-3 p-4 bg-[#07070b] rounded-2xl border border-gray-800 text-slate-300">
                 <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <span className="text-[10px] text-slate-400 font-black uppercase block">{t('contact.deliveryHours')}</span>
@@ -73,7 +73,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3 rtl:space-x-reverse p-4 bg-[#07070b] rounded-2xl border border-gray-800 text-slate-300">
+              <div className="flex items-start space-x-3 p-4 bg-[#07070b] rounded-2xl border border-gray-800 text-slate-300">
                 <MapPin className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <span className="text-[10px] text-slate-400 font-black uppercase block">{t('contact.restaurantAddress')}</span>
@@ -84,7 +84,7 @@ export const ContactPage: React.FC = () => {
               {/* Official Social Media Connect */}
               <div className="pt-2 border-t border-gray-800">
                 <span className="text-[10px] text-amber-400 font-black uppercase tracking-wider block mb-2.5">
-                  سوشل میڈیا پر جڑیں
+                  Connect on Social Media
                 </span>
                 <div className="grid grid-cols-2 gap-2">
                   <a
@@ -111,7 +111,7 @@ export const ContactPage: React.FC = () => {
 
         {/* Right Column: Interactive Form */}
         <div className="lg:col-span-2 bg-[#0c0d14] rounded-3xl p-8 border border-amber-500/20 shadow-xl space-y-6 text-white">
-          <div className="flex items-center space-x-3 rtl:space-x-reverse border-b border-gray-800 pb-4">
+          <div className="flex items-center space-x-3 border-b border-gray-800 pb-4">
             <MessageSquare className="w-6 h-6 text-amber-400" />
             <h3 className="text-xl font-black uppercase text-white font-sans">{t('contact.sendMessage')}</h3>
           </div>
@@ -150,7 +150,7 @@ export const ContactPage: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t('contact.enterPhone')}
-                    className="w-full bg-[#07070b] border border-gray-800 text-white text-sm rounded-xl p-3.5 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-all font-mono"
+                    className="w-full bg-[#07070b] border border-gray-800 text-white text-sm rounded-xl p-3.5 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-all"
                   />
                 </div>
               </div>
@@ -173,7 +173,7 @@ export const ContactPage: React.FC = () => {
                 type="submit"
                 className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-300 text-gray-950 font-black px-8 py-4 rounded-2xl text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(245,158,11,0.4)] flex items-center gap-2 cursor-pointer transition-all"
               >
-                <Send className="w-4 h-4 rtl:rotate-180" />
+                <Send className="w-4 h-4" />
                 <span>{t('contact.sendBtn')}</span>
               </motion.button>
             </form>

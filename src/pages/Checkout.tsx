@@ -5,7 +5,6 @@ import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrderContext';
 import { useLanguage } from '../context/LanguageContext';
 import type { OrderType } from '../types';
-import { SEO } from '../components/common/SEO';
 
 // WhatsApp number in international format (Pakistan: 92 + number without leading 0)
 const WHATSAPP_NUMBER = '923371500150';
@@ -59,7 +58,7 @@ export const CheckoutPage: React.FC = () => {
       const newOrder = createOrder({
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim(),
-        deliveryAddress: orderType === 'Takeaway' ? (isUrdu ? 'ریسٹورنٹ سے خود وصولی (17 میل اسٹاپ، اسلام آباد)' : 'Self Pickup at Store') : deliveryAddress.trim(),
+        deliveryAddress: orderType === 'Takeaway' ? 'Self Pickup at Store' : deliveryAddress.trim(),
         orderNotes: orderNotes.trim(),
         orderType,
         paymentMethod,
@@ -71,32 +70,32 @@ export const CheckoutPage: React.FC = () => {
 
       // Format WhatsApp message
       const itemsList = cart.map(item => {
-        let line = `• ${item.name} x${item.quantity} — ${item.price * item.quantity} روپے`;
+        let line = `• ${item.name} x${item.quantity} — Rs.${item.price * item.quantity}`;
         if (item.selectedSize) line += ` (${item.selectedSize})`;
         return line;
       }).join('\n');
 
       const whatsappMsg = [
-        `🧀 *Cheese Bites — نیا آرڈر* 🧀`,
+        `🧀 *CHEESE BITES — NEW ORDER* 🧀`,
         `━━━━━━━━━━━━━━━━━━`,
-        `📋 *آرڈر نمبر:* #${newOrder.orderNumber}`,
-        `👤 *گاہک کا نام:* ${customerName.trim()}`,
-        `📱 *رابطہ نمبر:* ${customerPhone.trim()}`,
-        `🛵 *آرڈر کی قسم:* ${orderType === 'Delivery' ? 'ہوم ڈیلیوری' : 'ٹیک اوے (خود وصولی)'}`,
-        `💳 *طریقہ ادائیگی:* ${paymentMethod === 'Cash on Delivery' ? 'کیش آن ڈیلیوری' : 'کارڈ آن ڈیلیوری'}`,
-        orderType === 'Delivery' ? `📍 *پتہ:* ${deliveryAddress.trim()}` : `📍 *پک اپ:* 17 میل اسٹاپ، اسلام آباد`,
-        orderNotes.trim() ? `📝 *خصوصی ہدایات:* ${orderNotes.trim()}` : '',
+        `📋 *Order#:* ${newOrder.orderNumber}`,
+        `👤 *Name:* ${customerName.trim()}`,
+        `📱 *Phone:* ${customerPhone.trim()}`,
+        `🛵 *Type:* ${orderType}`,
+        `💳 *Payment:* ${paymentMethod}`,
+        orderType === 'Delivery' ? `📍 *Address:* ${deliveryAddress.trim()}` : `📍 *Pickup:* 17 Meel Stop ISB`,
+        orderNotes.trim() ? `📝 *Notes:* ${orderNotes.trim()}` : '',
         ``,
-        `🍕 *آرڈر کردہ آئٹمز:*`,
+        `🍕 *ORDER ITEMS:*`,
         itemsList,
         ``,
         `━━━━━━━━━━━━━━━━━━`,
-        `💰 کل رقم (سب ٹوٹل): ${subtotal} روپے`,
-        finalDeliveryFee > 0 ? `🚗 ڈیلیوری فیس: ${finalDeliveryFee} روپے` : `🚗 ڈیلیوری فیس: بالکل مفت`,
+        `💰 Subtotal: Rs.${subtotal}`,
+        finalDeliveryFee > 0 ? `🚗 Delivery: Rs.${finalDeliveryFee}` : `🚗 Delivery: FREE`,
         ``,
-        `💵 *کل قابل ادائیگی رقم: ${finalTotal} روپے*`,
+        `💵 *TOTAL: Rs.${finalTotal}*`,
         `━━━━━━━━━━━━━━━━━━`,
-        `🕐 تاریخ و وقت: ${new Date().toLocaleString('ur-PK')}`,
+        `🕐 ${new Date().toLocaleString('en-PK')}`,
       ].filter(Boolean).join('\n');
 
       const encodedMsg = encodeURIComponent(whatsappMsg);
@@ -127,11 +126,6 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8" dir={dir}>
-      <SEO
-        title="چیک آؤٹ | Cheese Bites آرڈر مکمل کریں"
-        description="Cheese Bites اسلام آباد پر اپنا آرڈر مکمل کریں اور تازہ گرم کھانا بذریعہ واٹس ایپ حاصل کریں۔"
-        canonicalPath="/checkout"
-      />
 
       {/* Header */}
       <div className="border-b border-gray-800 pb-4 flex items-center justify-between">
@@ -139,15 +133,15 @@ export const CheckoutPage: React.FC = () => {
           <h1 className="text-3xl font-black text-white uppercase tracking-tight">{t('checkout.title')}</h1>
           <p className="text-xs text-amber-400 font-extrabold uppercase mt-1">{t('checkout.subtitle')}</p>
         </div>
-        <Link to="/cart" className="text-xs font-bold text-gray-400 hover:text-white flex items-center gap-1.5 uppercase">
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('checkout.backToBasket')}
+        <Link to="/cart" className="text-xs font-bold text-gray-400 hover:text-white flex items-center gap-1 uppercase">
+          <ArrowLeft className="w-4 h-4" /> {t('checkout.backToBasket')}
         </Link>
       </div>
 
       {/* WhatsApp Notice */}
       <div className="bg-green-950/60 border border-green-500/40 text-green-300 p-4 rounded-2xl text-sm font-bold flex items-center gap-3">
         <span className="text-2xl">📱</span>
-        <span>{isUrdu ? 'آپ کا آرڈر فوری طور پر ہمارے واٹس ایپ پر موصول ہو جائے گا اور آپ کو تصدیقی میسج بھیجا جائے گا۔' : 'Your order will be sent via WhatsApp. Please fill in your details below.'}</span>
+        <span>{isUrdu ? 'آرڈر واٹس ایپ پر بھیجا جائے گا۔ براہ کرم اپنی معلومات درج کریں۔' : 'Your order will be sent via WhatsApp. Please fill in your details below.'}</span>
       </div>
 
       {errorMsg && (
@@ -171,12 +165,12 @@ export const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOrderType('Delivery')}
-                className={`p-4 rounded-2xl border text-right flex items-center space-x-3 rtl:space-x-reverse transition-all ${orderType === 'Delivery'
+                className={`p-4 rounded-2xl border text-left flex items-center space-x-3 transition-all ${orderType === 'Delivery'
                     ? 'border-amber-500 bg-amber-500/20 text-white font-black shadow-[0_0_15px_rgba(245,158,11,0.3)] ring-2 ring-amber-500'
                     : 'border-gray-800 text-gray-400 hover:bg-gray-800 font-bold'
                   }`}
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black shrink-0 ${orderType === 'Delivery' ? 'bg-amber-500 text-gray-950' : 'bg-gray-950 text-gray-400'}`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black ${orderType === 'Delivery' ? 'bg-amber-500 text-gray-950' : 'bg-gray-950 text-gray-400'}`}>
                   🛵
                 </div>
                 <div>
@@ -188,12 +182,12 @@ export const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOrderType('Takeaway')}
-                className={`p-4 rounded-2xl border text-right flex items-center space-x-3 rtl:space-x-reverse transition-all ${orderType === 'Takeaway'
+                className={`p-4 rounded-2xl border text-left flex items-center space-x-3 transition-all ${orderType === 'Takeaway'
                     ? 'border-amber-500 bg-amber-500/20 text-white font-black shadow-[0_0_15px_rgba(245,158,11,0.3)] ring-2 ring-amber-500'
                     : 'border-gray-800 text-gray-400 hover:bg-gray-800 font-bold'
                   }`}
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black shrink-0 ${orderType === 'Takeaway' ? 'bg-amber-500 text-gray-950' : 'bg-gray-950 text-gray-400'}`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black ${orderType === 'Takeaway' ? 'bg-amber-500 text-gray-950' : 'bg-gray-950 text-gray-400'}`}>
                   🛍️
                 </div>
                 <div>
@@ -230,8 +224,8 @@ export const CheckoutPage: React.FC = () => {
                   required
                   value={customerPhone}
                   onChange={e => setCustomerPhone(e.target.value)}
-                  placeholder={isUrdu ? 'مثال: 0333-1234567' : 'e.g. 0333-1234567'}
-                  className="w-full bg-gray-950 border border-gray-800 text-white text-sm rounded-xl p-3 focus:outline-none focus:border-amber-500 font-mono"
+                  placeholder="e.g. 0333-1234567"
+                  className="w-full bg-gray-950 border border-gray-800 text-white text-sm rounded-xl p-3 focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
@@ -244,7 +238,7 @@ export const CheckoutPage: React.FC = () => {
                   rows={2}
                   value={deliveryAddress}
                   onChange={e => setDeliveryAddress(e.target.value)}
-                  placeholder={isUrdu ? 'مکان نمبر، گلی نمبر، سیکٹر یا علاقہ، اسلام آباد...' : 'House number, Street, Sector / Area, Islamabad...'}
+                  placeholder={isUrdu ? 'مکان نمبر، گلی، سیکٹر، اسلام آباد...' : 'House number, Street, Sector / Area, Islamabad...'}
                   className="w-full bg-gray-950 border border-gray-800 text-white text-sm rounded-xl p-3 focus:outline-none focus:border-amber-500"
                 />
               </div>
@@ -256,7 +250,7 @@ export const CheckoutPage: React.FC = () => {
                 type="text"
                 value={orderNotes}
                 onChange={e => setOrderNotes(e.target.value)}
-                placeholder={isUrdu ? 'مثال: سپائسی بنائیں / گھنٹی بجائیں / اضافی ساس شامل کریں...' : 'e.g. Make it spicy / Ring bell / Extra ketchup...'}
+                placeholder={isUrdu ? 'مثال: مسالے دار بنائیں / زنگ بجائیں / ایکسٹرا کیچپ...' : 'e.g. Make it spicy / Ring bell / Extra ketchup...'}
                 className="w-full bg-gray-950 border border-gray-800 text-white text-sm rounded-xl p-3 focus:outline-none focus:border-amber-500"
               />
             </div>
@@ -268,21 +262,18 @@ export const CheckoutPage: React.FC = () => {
               3. {t('checkout.payment')}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                { id: 'Cash on Delivery', label: isUrdu ? 'کیش آن ڈیلیوری' : 'Cash on Delivery' },
-                { id: 'Card on Delivery', label: isUrdu ? 'کارڈ آن ڈیلیوری' : 'Card on Delivery' }
-              ].map(method => (
+              {['Cash on Delivery', 'Card on Delivery'].map(method => (
                 <button
-                  key={method.id}
+                  key={method}
                   type="button"
-                  onClick={() => setPaymentMethod(method.id)}
-                  className={`p-3.5 rounded-xl border text-right font-bold text-xs uppercase flex items-center justify-between transition-all ${paymentMethod === method.id
+                  onClick={() => setPaymentMethod(method)}
+                  className={`p-3.5 rounded-xl border text-left font-bold text-xs uppercase flex items-center justify-between transition-all ${paymentMethod === method
                       ? 'border-amber-500 bg-amber-500 text-gray-950 font-black'
                       : 'border-gray-800 bg-gray-950 text-gray-300 hover:bg-gray-800'
                     }`}
                 >
-                  <span>💵 {method.label}</span>
-                  {paymentMethod === method.id && <Check className="w-4 h-4 text-gray-950" />}
+                  <span>💵 {method}</span>
+                  {paymentMethod === method && <Check className="w-4 h-4 text-gray-950" />}
                 </button>
               ))}
             </div>
@@ -305,7 +296,7 @@ export const CheckoutPage: React.FC = () => {
                     <span className="font-extrabold text-white block">{item.name} x {item.quantity}</span>
                     {item.selectedSize && <span className="text-[10px] text-amber-400 uppercase font-mono">{item.selectedSize}</span>}
                   </div>
-                  <span className="font-black text-white font-mono">{item.price * item.quantity} روپے</span>
+                  <span className="font-black text-white font-mono">Rs. {item.price * item.quantity}</span>
                 </div>
               ))}
             </div>
@@ -314,14 +305,14 @@ export const CheckoutPage: React.FC = () => {
             <div className="space-y-2 pt-2 border-t border-gray-800 text-xs font-medium">
               <div className="flex items-center justify-between text-gray-400">
                 <span>{t('checkout.subtotal')}</span>
-                <span className="text-white font-black font-mono">{subtotal} روپے</span>
+                <span className="text-white font-black font-mono">Rs. {subtotal}</span>
               </div>
               <div className="flex items-center justify-between text-gray-400">
                 <span>{t('checkout.deliveryCharge')}</span>
                 {finalDeliveryFee === 0 ? (
                   <span className="text-emerald-400 font-black uppercase">{t('checkout.free')}</span>
                 ) : (
-                  <span className="text-white font-black font-mono">{finalDeliveryFee} روپے</span>
+                  <span className="text-white font-black font-mono">Rs. {finalDeliveryFee}</span>
                 )}
               </div>
             </div>
@@ -329,7 +320,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="pt-4 border-t border-gray-800 flex items-center justify-between">
               <div>
                 <span className="text-[10px] uppercase font-black text-gray-400 block">{t('checkout.totalPayable')}</span>
-                <span className="text-3xl font-black text-amber-400 font-mono">{finalTotal} روپے</span>
+                <span className="text-3xl font-black text-amber-400 font-mono">Rs. {finalTotal}</span>
               </div>
             </div>
 

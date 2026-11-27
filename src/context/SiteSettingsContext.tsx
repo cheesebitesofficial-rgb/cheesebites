@@ -107,70 +107,67 @@ interface SiteSettingsContextType {
   resetSiteSettings: () => void;
 }
 
-const normalizeWebpPath = (url?: string) =>
-  url && url.startsWith('/') ? url.replace(/\.(png|jpe?g)$/i, '.webp') : url;
-
 const SETTINGS_KEY = 'cheese_bites_full_cms_settings_v3';
 
 export const DEFAULT_BRAND: BrandSettings = {
-  logoUrl: '/logo.webp',
+  logoUrl: '/logo.png',
   brandName: 'CHEESE',
   brandHighlight: 'BITES',
-  tagline: 'تازہ۔ پنیری۔ لذیذ۔',
+  tagline: 'Fresh. Cheesy. Delicious.',
 };
 
 export const DEFAULT_ANNOUNCEMENT: AnnouncementSettings = {
   enabled: true,
-  badge: 'خصوصی آفر',
-  text: '2,000 روپے سے زائد کے آرڈر پر مفت ڈیلیوری! گرما گرم تازہ بیک شدہ، اضافی چیز۔',
-  linkText: 'مینو دیکھیں',
+  badge: 'SPECIAL OFFER',
+  text: 'Free Delivery on orders above Rs. 2,000! Freshly baked, extra cheesy.',
+  linkText: 'Order Menu',
   linkUrl: '/menu',
 };
 
 export const DEFAULT_HERO: HeroSettings = {
-  badge: '🔥 تازہ اور گرما گرم اوون سے',
-  headline1: 'اصل چیز کی طلب ہے؟',
-  headline2: 'شاندار پیزا کا مزہ لیں',
-  subtitle: '100% اصل موزاریلا چیز، روزانہ تازہ گوندھا ہوا آٹا، اور اسلام آباد کے پیزا لورز کے لیے زبردست ذائقے۔',
-  btn1Text: 'ابھی آرڈر کریں',
+  badge: '🔥 Hot & Fresh From Our Oven',
+  headline1: 'CRAVING REAL CHEESE?',
+  headline2: 'BITE INTO PERFECTION',
+  subtitle: 'Loaded with 100% real mozzarella, handcrafted dough made fresh daily, and bold flavors crafted for true pizza lovers in Islamabad.',
+  btn1Text: 'Order Now',
   btn1Link: '/menu',
-  btn2Text: 'مینو دیکھیں',
+  btn2Text: 'See The Menu',
   btn2Link: '/menu',
-  pizzaImage: '/images/hero-pizza-user.webp',
-  pizzaTag: 'کراؤن کرسٹ پیزا',
+  pizzaImage: '/images/hero-pizza-user.jpg',
+  pizzaTag: 'Crown Crust Pizza',
 };
 
 export const DEFAULT_CAMPAIGN: CampaignSettings = {
-  badge: 'خصوصی مہم ڈیل',
-  title1: 'دی بِگ',
-  title2: 'فلیکس',
-  desc: 'ہماری شاندار فیملی ڈیل کے ساتھ خوشیاں دوبالا کریں — بڑے پیزا، کرسپی سائیڈز اور کولڈ ڈرنکس۔',
-  ctaText: 'دی بِگ فلیکس لیں',
+  badge: 'FEATURED DEAL',
+  title1: 'THE BIG',
+  title2: 'FLEX',
+  desc: 'Double the joy with our massive family feast packed with supreme pizzas, crispy sides, and cold beverages.',
+  ctaText: 'Order The Big Flex',
   ctaLink: '/deals',
 };
 
 export const DEFAULT_ABOUT: AboutSettings = {
-  badge: 'CHEESE BITES کے بارے میں',
-  heading1: 'عمدہ کھانا۔ بہترین ذائقہ۔',
-  heading2: 'ناقابل فراموش مزہ۔',
-  desc: 'Cheese Bites میں ہر لقمہ لذیذ ذائقوں، معیاری اجزاء اور بہترین کھانے کے جذبے کا سنگم ہے۔',
-  heroImage: '/images/about/about-pizza.webp',
-  heroTag: 'خاص پنیری پیزا',
-  storyBadge: 'ہماری کہانی',
-  storyHeading: 'ہم ہر کھانا خلوص اور اصل اجزاء سے تیار کرتے ہیں',
-  storyText1: 'ہمارے خاص ٹماٹر ساس اور اٹالین جڑی بوٹیوں سے لے کر، آہستہ خمیر کیے گئے آٹے اور 100% خالص موزاریلا چیز تک — ہم معیار پر کوئی سمجھوتہ نہیں کرتے۔',
-  storyText2: 'ہر پیزا، برگر اور کرسپی چکن آپ کے آرڈر پر کچن میں تازہ تیار کیا جاتا ہے تاکہ آپ کو وہی سنہری کرسٹ اور گرم چیز پل ملے جو آپ چاہتے ہیں۔',
+  badge: 'ABOUT CHEESE BITES',
+  heading1: 'Good Food. Great Taste.',
+  heading2: 'Unforgettable Cravings.',
+  desc: 'At Cheese Bites, every bite brings together delicious flavors, quality ingredients and a love for great food.',
+  heroImage: '/images/about/about-pizza.jpg',
+  heroTag: 'Signature Cheesy Pizza',
+  storyBadge: 'Our Story',
+  storyHeading: 'We Craft Every Meal with Passion and Real Ingredients',
+  storyText1: 'From our secret-recipe tomato sauce simmered with Italian herbs, to our slow-proofed dough and generous blankets of 100% pure whole-milk mozzarella — we don\'t cut corners.',
+  storyText2: 'Every pizza, burger, and crispy chicken piece is prepared fresh to order in our kitchen, ensuring that signature golden crust and cheesy pull you crave.',
   stat1Value: '100%',
-  stat1Label: 'خالص موزاریلا',
+  stat1Label: 'Pure Mozzarella',
   stat2Value: '25+',
-  stat2Label: 'خاص پکوان',
+  stat2Label: 'Handcrafted Items',
   stat3Value: '15k+',
-  stat3Label: 'مطمئن گاہک',
+  stat3Label: 'Happy Cravings Satisfied',
 };
 
 export const DEFAULT_FOOTER: FooterSettings = {
-  desc: 'گرما گرم پنیری پیزا، کرسپی زنگر برگر، سٹفڈ کرسٹ اور شاندار فیملی ڈیلز کے لیے اسلام آباد کا سب سے پسندیدہ مقام۔',
-  copyrightText: '© 2026 Cheese Bites اسلام آباد۔ جملہ حقوق محفوظ ہیں۔',
+  desc: "Islamabad's premium destination for oven-hot cheesy pizzas, crispy zinger burgers, stuffed crust specialties, and irresistible family deals.",
+  copyrightText: '© 2026 Cheese Bites Islamabad. All rights reserved.',
   instagram: 'https://www.instagram.com/cheesebites_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
   facebook: 'https://www.facebook.com/profile.php?id=61595736367068',
   tiktok: 'https://tiktok.com/@cheesebites.pk',
@@ -179,11 +176,11 @@ export const DEFAULT_FOOTER: FooterSettings = {
 
 export const DEFAULT_STORE_INFO: StoreInfoSettings = {
   isOpen: true,
-  closedNotice: 'کچن فی الحال تیاری کے لیے بند ہے۔ ہم جلد ہی آرڈر لینا شروع کریں گے!',
+  closedNotice: 'Kitchen is temporarily closed for preparation. We will resume taking orders shortly!',
   phone: RESTAURANT_INFO.phone || '0337-1500150',
   whatsapp: RESTAURANT_INFO.whatsapp || 'https://wa.me/923371500150',
-  hours: RESTAURANT_INFO.hours || 'صبح 11:00 بجے تا رات 4:00 بجے',
-  address: RESTAURANT_INFO.address || '17 میل سٹاپ، جاپان ڈیم روڈ، اسلام آباد',
+  hours: RESTAURANT_INFO.hours || '11:00 AM - 4:00 AM',
+  address: RESTAURANT_INFO.address || '17 Meel Stop, Japan Dam Road, Islamabad',
   deliveryFee: RESTAURANT_INFO.deliveryFee || 150,
   freeDeliveryThreshold: RESTAURANT_INFO.freeDeliveryThreshold || 2000,
   minOrder: RESTAURANT_INFO.minOrder || 300,
@@ -197,7 +194,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.brand) return { ...DEFAULT_BRAND, ...p.brand, logoUrl: normalizeWebpPath(p.brand.logoUrl) || DEFAULT_BRAND.logoUrl };
+        if (p?.brand) return { ...DEFAULT_BRAND, ...p.brand };
       }
     } catch (e) {
       console.error(e);
@@ -223,7 +220,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.hero) return { ...DEFAULT_HERO, ...p.hero, pizzaImage: normalizeWebpPath(p.hero.pizzaImage) || DEFAULT_HERO.pizzaImage };
+        if (p?.hero) return { ...DEFAULT_HERO, ...p.hero };
       }
     } catch (e) {
       console.error(e);
@@ -249,7 +246,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const s = localStorage.getItem(SETTINGS_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p?.about) return { ...DEFAULT_ABOUT, ...p.about, heroImage: normalizeWebpPath(p.about.heroImage) || DEFAULT_ABOUT.heroImage };
+        if (p?.about) return { ...DEFAULT_ABOUT, ...p.about };
       }
     } catch (e) {
       console.error(e);

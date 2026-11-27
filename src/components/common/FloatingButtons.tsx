@@ -27,7 +27,7 @@ export const FloatingButtons: React.FC = () => {
       {/* 1. Scroll to Top Button - Positioned ABOVE WhatsApp, sleek & compact */}
       <button
         onClick={scrollToTop}
-        aria-label="اوپر جائیں"
+        aria-label="Scroll to top"
         className={`group relative flex items-center justify-center transition-all duration-300 cursor-pointer ${
           showScrollTop
             ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
@@ -49,7 +49,7 @@ export const FloatingButtons: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="relative group block"
-        aria-label="واٹس ایپ پر رابطہ کریں"
+        aria-label="Chat on WhatsApp"
       >
         {/* Pulsing glow ring */}
         <span className="absolute inset-0 rounded-full bg-green-400/30 animate-ping pointer-events-none" />

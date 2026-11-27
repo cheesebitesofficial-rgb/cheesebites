@@ -13,7 +13,7 @@ export const SEO: React.FC<SEOProps> = ({
   title,
   description,
   canonicalPath,
-  ogImage = 'https://cheesebites.pk/logo.webp',
+  ogImage = 'https://cheesebites.pk/logo.png',
   schema,
 }) => {
   const location = useLocation();

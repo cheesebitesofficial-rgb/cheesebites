@@ -1,9 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { CheckCircle2, Clock } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useOrders } from '../context/OrderContext';
 import { useLanguage } from '../context/LanguageContext';
-import { SEO } from '../components/common/SEO';
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
@@ -25,21 +24,8 @@ export const OrderConfirmationPage: React.FC = () => {
     );
   }
 
-  const orderTypeLabel = isUrdu
-    ? (order.orderType === 'Delivery' ? 'ہوم ڈیلیوری' : 'ٹیک اوے (خود وصولی)')
-    : order.orderType;
-
-  const paymentMethodLabel = isUrdu
-    ? (order.paymentMethod === 'Cash on Delivery' ? 'کیش آن ڈیلیوری' : order.paymentMethod === 'Card on Delivery' ? 'کارڈ آن ڈیلیوری' : order.paymentMethod)
-    : order.paymentMethod;
-
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8" dir={dir}>
-      <SEO
-        title={`آرڈر تصدیق #${order.orderNumber} | Cheese Bites`}
-        description="آپ کا Cheese Bites آرڈر کامیابی سے موصول ہو گیا ہے اور واٹس ایپ پر بھیج دیا گیا ہے۔"
-        canonicalPath={`/confirmation/${order.id}`}
-      />
       
       {/* Confirmation Hero Card */}
       <div className="bg-gray-900 rounded-3xl p-8 sm:p-12 border border-green-500/30 shadow-2xl text-center space-y-5 relative overflow-hidden">
@@ -50,7 +36,7 @@ export const OrderConfirmationPage: React.FC = () => {
 
         <div className="space-y-3">
           {/* Thank you message FIRST */}
-          <h1 className="text-2xl sm:text-4xl font-black text-amber-400 uppercase tracking-tight font-sans">
+          <h1 className="text-2xl sm:text-4xl font-black text-amber-400 uppercase tracking-tight">
             {t('confirm.thanks')}
           </h1>
           
@@ -80,25 +66,17 @@ export const OrderConfirmationPage: React.FC = () => {
           </span>
         </div>
 
-        {/* WhatsApp & Tracking Action Buttons */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        {/* WhatsApp Contact Button */}
+        <div className="pt-2">
           <a
             href="https://wa.me/923371500150"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-black px-7 py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-[0_0_25px_rgba(34,197,94,0.4)] transition-all duration-200 active:scale-95"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-black px-8 py-4 rounded-2xl text-xs uppercase tracking-wider shadow-[0_0_25px_rgba(34,197,94,0.4)] transition-all duration-200 active:scale-95"
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span>{isUrdu ? 'واٹس ایپ پر رابطہ کریں' : 'CONTACT US ON WHATSAPP'}</span>
           </a>
-
-          <Link
-            to={`/track/${order.id}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-950 hover:bg-gray-800 text-amber-400 font-black px-7 py-3.5 rounded-2xl text-xs uppercase tracking-wider border border-amber-500/40 transition-all duration-200"
-          >
-            <Clock className="w-4 h-4" />
-            <span>{isUrdu ? 'آرڈر کی لائیو ٹریکنگ دیکھیں' : 'Track Order Live'}</span>
-          </Link>
         </div>
       </div>
 
@@ -122,12 +100,12 @@ export const OrderConfirmationPage: React.FC = () => {
 
           <div className="bg-gray-950 p-4 rounded-2xl border border-gray-800 space-y-1">
             <span className="text-gray-400 font-black uppercase block">{t('confirm.orderType')}</span>
-            <span className="text-sm font-black text-amber-400 uppercase">{orderTypeLabel}</span>
+            <span className="text-sm font-black text-amber-400 uppercase">{order.orderType}</span>
           </div>
 
           <div className="bg-gray-950 p-4 rounded-2xl border border-gray-800 space-y-1">
             <span className="text-gray-400 font-black uppercase block">{t('confirm.paymentMethod')}</span>
-            <span className="text-sm font-black text-white">{paymentMethodLabel}</span>
+            <span className="text-sm font-black text-white">{order.paymentMethod}</span>
           </div>
 
           <div className="sm:col-span-2 bg-gray-950 p-4 rounded-2xl border border-gray-800 space-y-1">
@@ -151,14 +129,14 @@ export const OrderConfirmationPage: React.FC = () => {
           <div className="space-y-2">
             {order.items.map(item => (
               <div key={item.cartItemId} className="flex items-center justify-between p-3 bg-gray-950 rounded-xl text-xs font-bold border border-gray-800">
-                <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                <div className="flex items-center space-x-3">
                   <img src={item.image} alt={item.name} className="w-10 h-10 object-cover rounded-lg" />
                   <div>
                     <span className="text-white block uppercase">{item.name} x {item.quantity}</span>
-                    {item.selectedSize && <span className="text-[10px] text-amber-400 uppercase font-mono">{isUrdu ? 'سائز: ' : 'Size: '}{item.selectedSize}</span>}
+                    {item.selectedSize && <span className="text-[10px] text-amber-400 uppercase font-mono">Size: {item.selectedSize}</span>}
                   </div>
                 </div>
-                <span className="text-amber-400 font-black font-mono">{item.price * item.quantity} روپے</span>
+                <span className="text-amber-400 font-black font-mono">Rs. {item.price * item.quantity}</span>
               </div>
             ))}
           </div>
@@ -167,15 +145,12 @@ export const OrderConfirmationPage: React.FC = () => {
         {/* Totals */}
         <div className="pt-4 border-t border-gray-800 flex items-center justify-between text-sm">
           <span className="font-extrabold text-gray-400 uppercase">{t('confirm.totalCharged')}</span>
-          <span className="text-2xl font-black text-amber-400 font-mono">{order.total} روپے</span>
+          <span className="text-2xl font-black text-amber-400 font-mono">Rs. {order.total}</span>
         </div>
       </div>
 
-      <div className="text-center pt-2">
-        <Link
-          to="/menu"
-          className="inline-block bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-950 font-black px-8 py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all"
-        >
+      <div className="text-center">
+        <Link to="/menu" className="text-xs font-black uppercase text-amber-400 hover:underline tracking-wider">
           {t('confirm.orderMore')}
         </Link>
       </div>

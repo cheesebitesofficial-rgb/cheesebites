@@ -5,12 +5,11 @@ import { useOrders } from '../context/OrderContext';
 import type { OrderStatus } from '../types';
 import { RESTAURANT_INFO } from '../data/menuData';
 import { useLanguage } from '../context/LanguageContext';
-import { SEO } from '../components/common/SEO';
 
 export const OrderTrackingPage: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
   const { getOrderById, refreshOrderFromSupabase } = useOrders();
-  const { t, dir, isUrdu } = useLanguage();
+  const { t, dir } = useLanguage();
   const [lastRefreshed, setLastRefreshed] = useState<string>(new Date().toLocaleTimeString());
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -76,20 +75,8 @@ export const OrderTrackingPage: React.FC = () => {
     );
   }
 
-  const currentStatusObj = statuses.find(s => s.key === order.status);
-  const statusDisplay = currentStatusObj ? currentStatusObj.label : order.status;
-
-  const paymentMethodLabel = isUrdu
-    ? (order.paymentMethod === 'Cash on Delivery' ? 'کیش آن ڈیلیوری' : order.paymentMethod === 'Card on Delivery' ? 'کارڈ آن ڈیلیوری' : order.paymentMethod)
-    : order.paymentMethod;
-
   return (
     <div dir={dir} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 bg-[#07070b]">
-      <SEO
-        title={`آرڈر ٹریکنگ #${order.orderNumber} | Cheese Bites`}
-        description="اپنے Cheese Bites آرڈر کی لائیو ٹریکنگ دیکھیں اور اسٹیٹس معلوم کریں۔"
-        canonicalPath={`/track/${order.id}`}
-      />
       
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-[#0c0d14] via-[#121320] to-[#0c0d14] text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -97,7 +84,7 @@ export const OrderTrackingPage: React.FC = () => {
           <span className="text-xs font-black uppercase text-amber-400 tracking-widest block">
             {t('tracking.liveTracking')}
           </span>
-          <h1 className="text-2xl sm:text-4xl font-black uppercase font-sans">
+          <h1 className="text-2xl sm:text-4xl font-black uppercase">
             {t('tracking.order')} #{order.orderNumber}
           </h1>
           <p className="text-xs text-gray-300 font-medium mt-1">
@@ -105,7 +92,7 @@ export const OrderTrackingPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-3 rtl:space-x-reverse">
+        <div className="flex items-center space-x-3">
           <button
             onClick={handleManualRefresh}
             disabled={isRefreshing}
@@ -135,11 +122,11 @@ export const OrderTrackingPage: React.FC = () => {
         </div>
       ) : (
         <div className="bg-amber-500/10 border border-amber-500/30 p-6 rounded-3xl flex items-center justify-between gap-4">
-          <div className="flex items-center space-x-4 rtl:space-x-reverse">
-            <img src="/logo.webp" alt="Cheese Bites Logo" className="w-12 h-12 object-contain shrink-0 rounded-xl border border-amber-500/30" />
+          <div className="flex items-center space-x-4">
+            <img src="/logo.png" alt="Cheese Bites Logo" className="w-12 h-12 object-contain shrink-0 rounded-xl border border-amber-500/30" />
             <div>
               <span className="text-[11px] font-black uppercase text-amber-400 block">{t('tracking.currentStatus')}</span>
-              <span className="text-2xl font-black text-white uppercase font-sans">{statusDisplay}</span>
+              <span className="text-2xl font-black text-white uppercase font-sans">{order.status}</span>
             </div>
           </div>
           <span className="hidden sm:inline bg-gradient-to-r from-amber-400 to-amber-500 text-gray-950 text-xs font-black uppercase px-4 py-2 rounded-xl shadow-md">
@@ -155,7 +142,7 @@ export const OrderTrackingPage: React.FC = () => {
 
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-6 rtl:right-6 rtl:left-auto top-6 bottom-6 w-1 bg-gray-800 hidden md:block" />
+            <div className="absolute left-6 top-6 bottom-6 w-1 bg-gray-800 hidden md:block" />
 
             <div className="space-y-8">
               {statuses.map((st, index) => {
@@ -163,7 +150,7 @@ export const OrderTrackingPage: React.FC = () => {
                 const isCurrent = index === currentIndex;
 
                 return (
-                  <div key={st.key} className="flex items-start space-x-4 rtl:space-x-reverse relative">
+                  <div key={st.key} className="flex items-start space-x-4 relative">
                     {/* Status Circle Icon */}
                     <div
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black transition-all shrink-0 z-10 ${
@@ -179,7 +166,7 @@ export const OrderTrackingPage: React.FC = () => {
 
                     {/* Text Details */}
                     <div className="flex-1 pt-1">
-                      <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                      <div className="flex items-center space-x-2">
                         <h4 className={`text-base font-black uppercase ${isCurrent ? 'text-amber-400' : isPassed ? 'text-white' : 'text-gray-500'}`}>
                           {st.label}
                         </h4>
@@ -217,12 +204,12 @@ export const OrderTrackingPage: React.FC = () => {
           </div>
           <div>
             <span className="text-gray-400 block font-black uppercase">{t('tracking.paymentInfo')}</span>
-            <span className="text-amber-400 font-black">{paymentMethodLabel}</span>
+            <span className="text-amber-400 font-black">{order.paymentMethod}</span>
           </div>
           <div className="sm:col-span-2">
             <span className="text-gray-400 block font-black uppercase">{t('tracking.itemsLabel')}</span>
             <span className="text-amber-300 font-bold">
-              {order.items.map(i => `${i.name} (x${i.quantity})`).join('، ')}
+              {order.items.map(i => `${i.name} (x${i.quantity})`).join(', ')}
             </span>
           </div>
         </div>

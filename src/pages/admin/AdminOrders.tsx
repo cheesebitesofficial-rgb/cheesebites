@@ -57,7 +57,7 @@ export const AdminOrders: React.FC = () => {
           price: Number(newItemPrice),
           quantity: 1,
           selectedSize: newItemSize,
-          image: '/images/hero-pizza-user.webp',
+          image: '/images/hero-pizza-user.jpg',
         },
       ],
       subtotal: Number(newItemPrice),

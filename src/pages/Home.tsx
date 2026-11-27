@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const Home: React.FC = () => {
   const { menuItems, deals } = useMenu();
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const { hero, campaign, storeInfo } = useSiteSettings();
   const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
   const navigate = useNavigate();
@@ -67,25 +67,25 @@ export const Home: React.FC = () => {
   const bestSellers = menuItems.filter(item => item.isPopular || item.isSpecial).slice(0, 6);
 
   // The Big Flex Campaign Deal (Deal 20)
-  const bigFlexDeal = deals.find(d => d.dealNumber === 20) || deals.find(d => d.category === 'دی بِگ فلیکس' || d.category === 'The Big Flex') || deals[deals.length - 1];
+  const bigFlexDeal = deals.find(d => d.dealNumber === 20) || deals.find(d => d.category === 'The Big Flex') || deals[deals.length - 1];
 
   // Category data mapping (inside component for access to t())
   const categoryMap: { category: Category; image: string; tag: string }[] = [
-    { category: 'پیزا', image: '/images/menu/pizza.webp', tag: t('cat.tag.pizza') },
-    { category: 'برگرز', image: '/images/menu/burgers.webp', tag: t('cat.tag.burgers') },
-    { category: 'ڈیلز', image: '/images/menu/deals.webp', tag: t('cat.tag.deals') },
-    { category: 'رول پراٹھا', image: '/images/menu/roll-paratha.webp', tag: t('cat.tag.rollParatha') },
-    { category: 'پاستا', image: '/images/menu/pasta.webp', tag: t('cat.tag.pasta') },
-    { category: 'فرائیڈ چکن', image: '/images/menu/fried-chicken.webp', tag: t('cat.tag.friedChicken') },
-    { category: 'فرائیز', image: '/images/menu/fries.webp', tag: t('cat.tag.fries') },
-    { category: 'سینڈوچز', image: '/images/menu/sandwiches.webp', tag: t('cat.tag.sandwiches') },
+    { category: 'Pizza', image: '/images/menu/pizza.jpg', tag: t('cat.tag.pizza') },
+    { category: 'Burgers', image: '/images/menu/burgers.jpg', tag: t('cat.tag.burgers') },
+    { category: 'Deals', image: '/images/menu/deals.jpg', tag: t('cat.tag.deals') },
+    { category: 'Roll Paratha', image: '/images/menu/roll-paratha.jpg', tag: t('cat.tag.rollParatha') },
+    { category: 'Pasta', image: '/images/menu/pasta.jpg', tag: t('cat.tag.pasta') },
+    { category: 'Fried Chicken', image: '/images/menu/fried-chicken.jpg', tag: t('cat.tag.friedChicken') },
+    { category: 'Fries', image: '/images/menu/fries.jpg', tag: t('cat.tag.fries') },
+    { category: 'Sandwiches', image: '/images/menu/sandwiches.jpg', tag: t('cat.tag.sandwiches') },
   ];
 
   return (
-    <div dir="rtl" className="space-y-8 sm:space-y-16 pb-12 sm:pb-20 overflow-x-hidden bg-[#0a0a0a] text-gray-100 font-sans text-right">
+    <div dir={dir} className="space-y-8 sm:space-y-16 pb-12 sm:pb-20 overflow-x-hidden bg-[#0a0a0a] text-gray-100 font-sans">
       <SEO
-        title="Cheese Bites | تازہ پیزا، برگرز اور فاسٹ فوڈ"
-        description="Cheese Bites اسلام آباد میں خوش آمدید! تازہ اوون بیکڈ پیزا، کرسپی زنگر برگر، رول پراٹھا اور لوڈڈ پنیری ڈیلز سے لطف اندوز ہوں۔ ابھی آن لائن آرڈر کریں۔"
+        title="Cheese Bites | Fresh Pizza, Burgers & Fast Food"
+        description="Welcome to Cheese Bites Islamabad! Enjoy fresh oven-baked pizzas, crispy zinger burgers, roll parathas, and loaded cheesy deals. Order online now."
         canonicalPath="/"
       />
       
@@ -143,7 +143,7 @@ export const Home: React.FC = () => {
                 >
                   <ShoppingBag className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
                   <span>{hero.btn1Text || t('home.orderNow')}</span>
-                  <ArrowRight className="w-4 h-4 text-amber-400 group-hover:-translate-x-1 transition-transform rotate-180" />
+                  <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 {/* Button 2: e.g. See The Menu */}
@@ -152,7 +152,7 @@ export const Home: React.FC = () => {
                   className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-amber-400 hover:text-white bg-[#14120e]/85 hover:bg-[#1a1712] border border-amber-500/50 hover:border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer backdrop-blur-md"
                 >
                   <span>{hero.btn2Text || t('home.seeMenu')}</span>
-                  <ArrowRight className="w-4 h-4 text-amber-400 group-hover:-translate-x-1 transition-transform rotate-180" />
+                  <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
 
@@ -180,12 +180,10 @@ export const Home: React.FC = () => {
                 {/* Pizza Main Image */}
                 <div className="relative">
                   <img
-                    src={hero.pizzaImage || '/images/hero-pizza-user.webp'}
-                    alt={hero.pizzaTag || 'کراؤن کرسٹ پیزا'}
+                    src={hero.pizzaImage || '/images/hero-pizza-user.jpg'}
+                    alt={hero.pizzaTag || 'Fresh Baked Crown Crust Pizza'}
                     className="w-full max-w-[480px] h-[250px] sm:h-[420px] object-cover object-center rounded-3xl border-2 border-orange-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="sync"
+                    decoding="async"
                   />
 
                   {/* REALISTIC RISING STEAM — thin CSS strands from pizza surface */}
@@ -207,15 +205,15 @@ export const Home: React.FC = () => {
                   className="absolute -top-3 left-0 sm:-top-4 sm:-left-6 bg-white/95 text-gray-950 p-2 sm:p-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/60 flex items-center gap-2 sm:gap-3 backdrop-blur-md hover:scale-105 transition-transform duration-300 z-20 cursor-pointer scale-90 sm:scale-100"
                 >
                   <img
-                    src="/images/menu/pizza-cheese.webp"
-                    alt="چیز پیزا"
+                    src="/images/menu/pizza-cheese.jpg"
+                    alt="Cheese Pizza"
                     className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-amber-400/50"
                   />
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase text-gray-950 leading-tight">{t('home.cheesePizza')}</h4>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="text-[10px] font-black text-amber-500 flex items-center gap-0.5">★ 4.9</span>
-                      <span className="text-xs font-mono font-black text-orange-600">400 روپے</span>
+                      <span className="text-xs font-mono font-black text-orange-600">Rs. 400</span>
                     </div>
                   </div>
                   <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-black text-xs shadow-md ml-1">
@@ -229,15 +227,15 @@ export const Home: React.FC = () => {
                   className="absolute -bottom-3 right-0 sm:-bottom-4 sm:-right-6 bg-white/95 text-gray-950 p-2 sm:p-3 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/60 flex items-center gap-2 sm:gap-3 backdrop-blur-md hover:scale-105 transition-transform duration-300 z-20 cursor-pointer scale-90 sm:scale-100"
                 >
                   <img
-                    src="/images/menu/pizza-crown-crust.webp"
-                    alt="کراؤن کرسٹ پیزا"
+                    src="/images/menu/pizza-crown-crust.jpg"
+                    alt="Crown Crust Pizza"
                     className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-amber-400/50"
                   />
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase text-gray-950 leading-tight">{t('home.crownCrust')}</h4>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="text-[10px] font-black text-amber-500 flex items-center gap-0.5">★ 5.0</span>
-                      <span className="text-xs font-mono font-black text-orange-600">600 روپے</span>
+                      <span className="text-xs font-mono font-black text-orange-600">Rs. 600</span>
                     </div>
                   </div>
                   <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-black text-xs shadow-md ml-1">
@@ -254,33 +252,33 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 sm:pt-8 border-t border-gray-800/80 w-full">
             
             {/* Pillar 1: Fast Delivery */}
-            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm text-right">
+            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm">
               <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF6B00] to-amber-400 flex items-center justify-center text-gray-950 shrink-0 shadow-[0_0_20px_rgba(255,107,0,0.4)]">
                 <span className="text-xl">🛵</span>
               </div>
-              <div>
+              <div className="text-left">
                 <h4 className="text-sm font-black text-white uppercase tracking-tight">{t('home.fastDelivery')}</h4>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">{t('home.fastDeliveryDesc')}</p>
               </div>
             </div>
 
             {/* Pillar 2: Guaranteed Quality */}
-            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm text-right">
+            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm">
               <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF6B00] to-amber-400 flex items-center justify-center text-gray-950 shrink-0 shadow-[0_0_20px_rgba(255,107,0,0.4)]">
                 <span className="text-xl">👑</span>
               </div>
-              <div>
+              <div className="text-left">
                 <h4 className="text-sm font-black text-white uppercase tracking-tight">{t('home.qualityGuaranteed')}</h4>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">{t('home.qualityDesc')}</p>
               </div>
             </div>
 
             {/* Pillar 3: Track Order */}
-            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm text-right">
+            <div className="flex items-center gap-4 bg-[#0e0f18]/80 border border-gray-800 p-4 rounded-2xl backdrop-blur-sm">
               <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF6B00] to-amber-400 flex items-center justify-center text-gray-950 shrink-0 shadow-[0_0_20px_rgba(255,107,0,0.4)]">
                 <span className="text-xl">📍</span>
               </div>
-              <div>
+              <div className="text-left">
                 <h4 className="text-sm font-black text-white uppercase tracking-tight">{t('home.trackOrder')}</h4>
                 <p className="text-xs text-gray-400 mt-0.5 font-medium">{t('home.trackOrderDesc')}</p>
               </div>
@@ -309,7 +307,7 @@ export const Home: React.FC = () => {
               className="text-[#FFB703] hover:text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 bg-transparent hover:bg-[#FFB703] px-6 py-3.5 rounded-full border border-[#FFB703] transition-all hover:scale-105 shadow-md cursor-pointer"
             >
               <span>{t('home.exploreFullMenu')}</span>
-              <ChevronRight className="w-4 h-4 rotate-180" />
+              <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -338,7 +336,7 @@ export const Home: React.FC = () => {
                     src={cat.image}
                     alt={cat.category}
                     loading="lazy"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/real/crown-crust-pizza.webp'; }}
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/real/crown-crust-pizza.jpg'; }}
                   />
                   
                   <div className="items-badge">
@@ -385,8 +383,8 @@ export const Home: React.FC = () => {
               {/* Meal Contents Checklist */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {bigFlexDeal?.contents.map((item, i) => (
-                  <div key={i} className="flex items-center space-x-2.5 space-x-reverse bg-gray-950/90 p-3.5 rounded-2xl border border-gray-800">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 ml-2" />
+                  <div key={i} className="flex items-center space-x-2.5 bg-gray-950/90 p-3.5 rounded-2xl border border-gray-800">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="text-xs font-black text-white">{item}</span>
                   </div>
                 ))}
@@ -394,9 +392,9 @@ export const Home: React.FC = () => {
 
               <div className="pt-4 flex flex-wrap items-center gap-5">
                 <div>
-                  <span className="text-slate-400 text-xs line-through font-bold block font-sans">{bigFlexDeal ? Math.round(bigFlexDeal.price * 1.3) : 3200} روپے</span>
+                  <span className="text-slate-400 text-xs line-through font-bold block font-sans">Rs. {bigFlexDeal ? Math.round(bigFlexDeal.price * 1.3) : 3200}</span>
                   <div className="text-3xl sm:text-4xl font-black text-amber-400 font-sans tracking-tight">
-                    {bigFlexDeal?.price} روپے
+                    Rs. {bigFlexDeal?.price}
                   </div>
                 </div>
 
@@ -406,7 +404,7 @@ export const Home: React.FC = () => {
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>{t('home.claimDeal')}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -414,7 +412,7 @@ export const Home: React.FC = () => {
             <div className="lg:col-span-6 relative w-full">
               <div className="relative aspect-[16/10] sm:aspect-video w-full rounded-3xl overflow-hidden border-2 border-amber-500/30 shadow-2xl group bg-gradient-to-b from-[#0e0f18] to-[#07070b] flex items-center justify-center">
                 <img
-                  src={bigFlexDeal?.image || '/images/real/deal-20.webp'}
+                  src={bigFlexDeal?.image || '/images/real/deal-20.jpg'}
                   alt={bigFlexDeal?.name}
                   className="w-full h-full object-contain p-2 group-hover:scale-[1.02] transition-transform duration-700"
                   loading="lazy"
@@ -447,7 +445,7 @@ export const Home: React.FC = () => {
             className="text-amber-400 hover:text-amber-300 font-black text-xs uppercase tracking-wider flex items-center gap-2 bg-gray-900/90 px-5 py-3 rounded-2xl border border-amber-500/30 transition-all hover:scale-105 shadow-md cursor-pointer"
           >
             <span>{t('home.viewCompleteMenu')}</span>
-            <ChevronRight className="w-4 h-4 rotate-180" />
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -513,7 +511,7 @@ export const Home: React.FC = () => {
             { name: t('home.reviewer2'), review: t('home.review2'), rating: 5, date: t('home.1weekAgo') },
             { name: t('home.reviewer3'), review: t('home.review3'), rating: 5, date: t('home.3daysAgo') },
           ].map((rev, idx) => (
-            <div key={idx} className="glass-dark p-4 sm:p-6 rounded-3xl border border-white/10 space-y-3 sm:space-y-4 text-right shadow-xl hover:border-amber-500/40 transition-all">
+            <div key={idx} className="glass-dark p-4 sm:p-6 rounded-3xl border border-white/10 space-y-3 sm:space-y-4 text-left shadow-xl hover:border-amber-500/40 transition-all">
               <div className="flex items-center justify-between">
                 <div className="flex text-amber-400 text-xs">★★★★★</div>
                 <span className="text-[10px] font-bold text-slate-500">{rev.date}</span>
@@ -552,7 +550,7 @@ export const Home: React.FC = () => {
             >
               <ShoppingBag className="w-4 h-4 text-amber-400" />
               <span>{t('home.exploreMenuOrder')}</span>
-              <ArrowRight className="w-4 h-4 text-amber-400 group-hover:-translate-x-1 transition-transform rotate-180" />
+              <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <Link

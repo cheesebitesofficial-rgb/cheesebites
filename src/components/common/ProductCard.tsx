@@ -68,7 +68,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         ) : (
           <div className="absolute inset-0 bg-black/70 flex items-center justify-center p-4">
             <span className="bg-red-600/90 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider border border-red-400/40">
-              {t('product.soldOut')}
+              Temporarily Sold Out
             </span>
           </div>
         )}
@@ -117,7 +117,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
                   key={size.name}
                   className="text-[10px] font-extrabold bg-[#07070b] text-amber-300 px-2.5 py-1 rounded-lg border border-amber-500/25"
                 >
-                  {size.name}: {size.price} روپے
+                  {size.name}: Rs.{size.price}
                 </span>
               ))}
             </div>
@@ -129,7 +129,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           <div>
             <span className="text-[10px] uppercase font-black text-slate-400 block tracking-wider">{t('product.startingFrom')}</span>
             <span className="text-xl font-black text-white font-sans">
-              <span className="text-amber-400 font-mono text-2xl">{product.basePrice}</span> <span className="text-xs font-bold text-gray-400">روپے</span>
+              Rs. <span className="text-amber-400 font-mono text-2xl">{product.basePrice}</span>
             </span>
           </div>
 
@@ -145,11 +145,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
             } px-4 py-2.5 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all duration-300`}
           >
             {!isAvailable ? (
-              <span>{t('product.soldOut')}</span>
+              <span>Sold Out</span>
             ) : hasMultipleSizes ? (
               <>
                 <span>{t('product.options')}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                <ArrowRight className="w-4 h-4" />
               </>
             ) : (
               <>

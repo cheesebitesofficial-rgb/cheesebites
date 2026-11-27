@@ -22,18 +22,18 @@ export const SpecialOffersSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 space-y-4 sm:space-y-8" dir="rtl">
+    <section className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 space-y-4 sm:space-y-8">
       {/* Header */}
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/40 text-amber-400 text-xs font-black uppercase tracking-widest shadow-md">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>خصوصی آفرز</span>
+          <span>Exclusive Special Offers</span>
         </div>
         <h2 className="text-2xl sm:text-5xl font-black text-white uppercase tracking-tight font-sans">
-          خصوصی پیزا <span className="text-[#FF6B00]">پروموشنز</span>
+          Special Pizza <span className="text-[#FF6B00]">Promotions</span>
         </h2>
         <p className="text-amber-100/80 text-xs sm:text-sm font-medium max-w-xl mx-auto">
-          1 لیجنڈ فلیور پیزا + 1 پریمیم فلیور پیزا ساتھ میں ٹھنڈی کولڈ ڈرنک!
+          1 Pizza From Legend Flavour + 1 Pizza From Premium Flavours with Chilled Cold Drink!
         </p>
       </div>
 
@@ -42,7 +42,7 @@ export const SpecialOffersSection: React.FC = () => {
         {SPECIAL_PIZZA_OFFERS.map((offer, idx) => (
           <div
             key={offer.id}
-            className="relative rounded-3xl bg-gradient-to-br from-[#121320] via-[#0e0f18] to-[#14101a] border-2 border-amber-500/40 p-4 sm:p-8 overflow-hidden shadow-2xl flex flex-col justify-between group hover:border-amber-400/80 transition-all duration-300 text-right"
+            className="relative rounded-3xl bg-gradient-to-br from-[#121320] via-[#0e0f18] to-[#14101a] border-2 border-amber-500/40 p-4 sm:p-8 overflow-hidden shadow-2xl flex flex-col justify-between group hover:border-amber-400/80 transition-all duration-300"
           >
             {/* Ambient Corner Glow */}
             <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#FF6B00]/15 rounded-full blur-3xl pointer-events-none" />
@@ -50,10 +50,10 @@ export const SpecialOffersSection: React.FC = () => {
             <div className="space-y-3 sm:space-y-4 relative z-10">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-black uppercase tracking-wider">
-                  خصوصی آفر {idx + 1}
+                  Special Offer {idx + 1}
                 </span>
                 <span className="text-xl sm:text-3xl font-black text-amber-400 font-mono tracking-tight">
-                  {offer.price} روپے
+                  Rs. {offer.price}
                 </span>
               </div>
 
@@ -82,7 +82,7 @@ export const SpecialOffersSection: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-amber-400">✔</span>
-                  <span>{offer.drink} (شامل ہے)</span>
+                  <span>{offer.drink} included</span>
                 </div>
               </div>
             </div>
@@ -93,8 +93,8 @@ export const SpecialOffersSection: React.FC = () => {
                 className="w-full py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-gray-950 bg-gradient-to-r from-amber-400 to-[#FF6B00] hover:from-amber-300 hover:to-[#FF8800] shadow-[0_0_20px_rgba(255,107,0,0.5)] hover:scale-102 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>{offer.price} روپے میں آرڈر کریں</span>
-                <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180" />
+                <span>Claim Offer for Rs. {offer.price}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>

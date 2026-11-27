@@ -30,7 +30,7 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
     >
       {/* Top Header Banner */}
       <div className="bg-gradient-to-r from-[#07070b] via-[#121320] to-amber-950/60 px-5 py-3.5 text-white flex items-center justify-between border-b border-amber-500/20">
-        <div className="flex items-center space-x-2.5 space-x-reverse">
+        <div className="flex items-center space-x-2.5">
           <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-gray-950 font-black text-xs flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.5)] shrink-0">
             #{deal.dealNumber}
           </span>
@@ -47,7 +47,7 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-gradient-to-b from-[#0e0f18] to-[#07070b] flex items-center justify-center">
         <img
           src={deal.image}
-          alt={`Cheese Bites ڈیل ${deal.dealNumber} - ${deal.name}`}
+          alt={`Cheese Bites Deal ${deal.dealNumber} - ${deal.name}`}
           className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 opacity-95 group-hover:opacity-100 filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.85)]"
           loading="lazy"
           decoding="async"
@@ -75,7 +75,7 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
                 key={idx}
                 className="flex items-center text-xs font-black text-gray-200 bg-[#07070b]/90 px-3.5 py-2.5 rounded-xl border border-gray-800/80 group-hover:border-amber-500/25 transition-colors"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 ml-2.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 mr-2.5 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -87,8 +87,7 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
           <div>
             <span className="text-[10px] uppercase font-black text-slate-400 block tracking-wider">{t('deal.comboPrice')}</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-black text-amber-400 font-mono">{deal.price}</span>
-              <span className="text-xs font-bold text-gray-400">روپے</span>
+              <span className="text-2xl font-black text-amber-400 font-mono">Rs. {deal.price}</span>
             </div>
           </div>
 
@@ -104,7 +103,7 @@ export const DealCard: React.FC<DealCardProps> = ({ deal }) => {
             } px-5 py-3 rounded-2xl font-black text-xs tracking-wider flex items-center gap-2 transition-all duration-300 uppercase`}
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>{isAvailable ? t('deal.addToCart') : 'دستیاب نہیں'}</span>
+            <span>{isAvailable ? t('deal.addToCart') : 'Unavailable'}</span>
           </motion.button>
         </div>
       </div>

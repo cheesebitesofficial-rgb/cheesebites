@@ -36,7 +36,7 @@ export const AdminLayout: React.FC = () => {
           <div className="p-6 border-b border-gray-900 flex items-center justify-between">
             <Link to="/admin" className="flex items-center space-x-2">
               <img
-                src="/logo.webp"
+                src="/logo.png"
                 alt="Cheese Bites Logo"
                 className="w-10 h-10 object-contain rounded-xl border border-amber-500/30"
               />

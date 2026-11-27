@@ -329,20 +329,6 @@ const translations: Record<string, Record<Lang, string>> = {
   'error.phone': { en: 'Please enter a valid phone number so our rider can contact you.', ur: 'براہ کرم درست فون نمبر درج کریں تاکہ رائیڈر آپ سے رابطہ کر سکے۔' },
   'error.address': { en: 'Please enter your delivery street address.', ur: 'براہ کرم اپنا ڈیلیوری ایڈریس درج کریں۔' },
   'error.failed': { en: 'Failed to place order. Please try again.', ur: 'آرڈر دینے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔' },
-  'product.soldOut': { en: 'Temporarily Sold Out', ur: 'عارضی طور پر دستیاب نہیں' },
-  'menu.showPerPage': { en: 'Show per page:', ur: 'فی صفحہ دکھائیں:' },
-  'menu.viewFlyer': { en: 'View Official Printed Flyer', ur: 'آفیشل پرنٹ شدہ فلائر دیکھیں' },
-  'deals.flyerBtn': { en: 'View Official Printed Deals Flyer', ur: 'آفیشل پرنٹ شدہ ڈیلز فلائر دیکھیں' },
-  'deals.flyerTitle': { en: 'Cheese Bites Official Menu & Deals Flyer', ur: 'Cheese Bites آفیشل مینو اور ڈیلز فلائر' },
-  'deals.exclusiveOffers': { en: 'Exclusive Special Offers', ur: 'خصوصی آفرز' },
-  'deals.specialPromotions': { en: 'Special Pizza Promotions', ur: 'خصوصی پیزا پروموشنز' },
-  'deals.specialPromotionsDesc': { en: '1 Pizza From Legend Flavour + 1 Pizza From Premium Flavours with Chilled Cold Drink!', ur: '1 لیجنڈ فلیور پیزا + 1 پریمیم فلیور پیزا ساتھ میں ٹھنڈی کولڈ ڈرنک!' },
-  'deals.claimOffer': { en: 'Claim Offer for Rs.', ur: 'آفر لیں برائے روپے' },
-  'deals.specialOffer': { en: 'Special Offer', ur: 'خصوصی آفر' },
-  'deals.included': { en: 'included', ur: 'شامل ہے' },
-  'contact.socialConnect': { en: 'Connect on Social Media', ur: 'سوشل میڈیا پر جڑیں' },
-  'currency': { en: 'Rs.', ur: 'روپے' },
-  'common.close': { en: 'Close', ur: 'بند کریں' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -350,15 +336,14 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLang] = useState<Lang>(() => {
     try {
-      const saved = localStorage.getItem('cb_lang') as Lang;
-      return saved === 'en' ? 'ur' : (saved || 'ur');
-    } catch { return 'ur'; }
+      return (localStorage.getItem('cb_lang') as Lang) || 'en';
+    } catch { return 'en'; }
   });
 
   const toggleLang = useCallback(() => {
     setLang(prev => {
       const next = prev === 'en' ? 'ur' : 'en';
-      try { localStorage.setItem('cb_lang', next); } catch { }
+      try { localStorage.setItem('cb_lang', next); } catch {}
       return next;
     });
   }, []);
